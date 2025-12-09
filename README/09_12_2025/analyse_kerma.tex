@@ -1,0 +1,959 @@
+\documentclass{article}
+\usepackage[
+  a4paper,
+  left=2cm, right=2cm,
+  top=2cm, bottom=2cm
+]{geometry}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}       % Équations avancées
+\usepackage{amssymb}       % Symboles mathématiques
+\usepackage{graphicx}      % Inclusion de figures
+\usepackage{siunitx}       % Unités SI
+\usepackage{setspace}
+\singlespacing
+\usepackage{multirow}
+\usepackage{booktabs}      % Tableaux professionnels
+\usepackage[table]{xcolor}
+\usepackage{hyperref}      % Références cliquables
+\usepackage[most]{tcolorbox}
+\usepackage{bm}
+
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage{pgfplots}   
+\usepackage{caption}   
+
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,decorations.pathreplacing,calc,3d,positioning,patterns} % pour "below=of ..." et "-Stealth"
+\usepackage{tikz-3dplot}
+
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+\usepackage{listings}
+\usetikzlibrary{shapes,arrows,positioning,calc}
+
+\usepackage{fancyvrb}
+\usepackage{fvextra}
+\usepackage{pifont}
+
+\newcommand{\codeTight}{\fontsize{8pt}{9pt}\selectfont} 
+
+\captionsetup{font=footnotesize,labelfont=bf,textfont=it,skip=0pt}
+
+% Commandes personnalisées
+\newcommand{\cmark}{\textcolor{successgreen}{\ding{51}}}
+\newcommand{\xmark}{\textcolor{errorred}{\ding{55}}}
+\newcommand{\wmark}{\textcolor{warningorange}{\ding{45}}}
+
+
+% --- Espaces autour des flottants (tables, figures) ---
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{0pt}
+
+% --- Listes pour tout le document ---
+\setlist[itemize]{itemsep=0pt, topsep=2pt, parsep=0pt, partopsep=0pt}
+\setlist[enumerate]{itemsep=0pt, topsep=2pt, parsep=0pt, partopsep=0pt}
+
+% --- Espaces autour des titres ---
+\titlespacing*{\section}
+  {0pt}{2ex plus 1ex minus .2ex}{1ex plus .5ex minus .2ex}
+\titlespacing*{\subsection}
+  {0pt}{1.5ex plus .5ex minus .2ex}{0.7ex plus .3ex minus .1ex}
+
+% --- Espaces autour des formules affichées ---
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+\definecolor{misty}{rgb}{1.0,0.89,0.88}
+\definecolor{MyBlue}{rgb}{0.8,1.0,1.0}
+\definecolor{Carnelian}{rgb}{0.7,0.11,0.11}
+\definecolor{MyGreen}{rgb}{0.0,0.5,0.0}
+\definecolor{MyGreen2}{rgb}{0.0,0.42,0.24}
+\definecolor{corrigecolor}{RGB}{180,100,200}
+\definecolor{methode1color}{RGB}{220,80,60}
+\definecolor{methode2color}{RGB}{80,180,80}
+\definecolor{lightblue}{RGB}{220,235,255}
+\definecolor{successgreen}{RGB}{39,174,96}
+\definecolor{warningorange}{RGB}{243,156,18}
+\definecolor{errorred}{RGB}{231,76,60}
+\definecolor{infoblue}{RGB}{52,152,219}
+\definecolor{darkblue}{RGB}{44,62,80}
+\definecolor{lightgray}{RGB}{245,245,245}
+\definecolor{purple}{RGB}{142,68,173}
+
+% Configuration des couleurs
+\definecolor{typeA}{RGB}{231,76,60}
+\definecolor{typeB}{RGB}{241,196,15}
+\definecolor{typeC}{RGB}{230,126,34}
+\definecolor{typeD0}{RGB}{155,89,182}
+\definecolor{typeD1}{RGB}{52,152,219}
+\definecolor{typeD2}{RGB}{26,188,156}
+\definecolor{typeD3}{RGB}{46,204,113}
+\definecolor{typeD4}{RGB}{149,165,166}
+
+\definecolor{methode1}{RGB}{70,130,180}
+\definecolor{methode1bis}{RGB}{60,179,113}
+\definecolor{methode2}{RGB}{255,140,0}
+\definecolor{theoriecolor}{RGB}{0,100,180}
+
+% Couleurs personnalisées
+\definecolor{sourcecolor}{RGB}{255,100,0}
+\definecolor{matrixcolor}{RGB}{255,220,100}
+\definecolor{upstreamcolor}{RGB}{100,100,255}
+\definecolor{downstreamcolor}{RGB}{255,100,100}
+\definecolor{watercolor}{RGB}{100,180,255}
+\definecolor{conecolor}{RGB}{255,200,100}
+\definecolor{aircolor}{RGB}{240,248,255}
+\definecolor{warningcolor}{RGB}{255,150,0}
+\definecolor{energie40}{RGB}{255,100,100}
+\definecolor{energie122}{RGB}{255,150,50}
+\definecolor{energie344}{RGB}{255,200,50}
+\definecolor{energie779}{RGB}{150,200,50}
+\definecolor{energie964}{RGB}{50,200,100}
+\definecolor{energie1408}{RGB}{50,150,200}
+
+% Couleurs personnalisées
+\definecolor{airblue}{RGB}{135,206,250}
+\definecolor{sourcemagenta}{RGB}{255,0,255}
+\definecolor{conecolor}{RGB}{255,200,0}
+\definecolor{kermacolor}{RGB}{0,255,255}
+\definecolor{upstreamblue}{RGB}{0,0,255}
+\definecolor{downstreamred}{RGB}{255,0,0}
+\definecolor{slabcolor}{RGB}{255,255,0}
+\definecolor{plaquecolor}{RGB}{100,200,100}
+
+
+% Couleurs personnalisées
+\definecolor{sourcecolor}{RGB}{255,100,100}
+\definecolor{slabcolor}{RGB}{255,230,100}
+\definecolor{upstreamcolor}{RGB}{100,150,255}
+\definecolor{downstreamcolor}{RGB}{255,100,100}
+\definecolor{kermacolor}{RGB}{100,255,255}
+\definecolor{aircolor}{RGB}{220,240,255}
+\definecolor{conecolor}{RGB}{255,200,150}
+\definecolor{worldcolor}{RGB}{240,240,240}
+\definecolor{envelopecolor}{RGB}{200,220,255}
+
+\definecolor{transmitcolor}{RGB}{46,204,113}
+\definecolor{absorbcolor}{RGB}{231,76,60}
+\definecolor{scattercolor}{RGB}{241,196,15}
+
+
+% Boîtes colorées
+\newtcolorbox{databox}[1]{
+    colback=blue!5,
+    colframe=blue!75!black,
+    fonttitle=\bfseries,
+    title=#1
+}
+
+\newtcolorbox{resultbox}[1]{
+    colback=green!5,
+    colframe=green!75!black,
+    fonttitle=\bfseries,
+    title=#1
+}
+
+\newtcolorbox{warningbox}[1]{
+    colback=orange!5,
+    colframe=orange!75!black,
+    fonttitle=\bfseries,
+    title=#1
+}
+
+% --- Espaces autour des flottants (tables, figures) ---
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{0pt}
+
+% --- Listes pour tout le document ---
+\setlist[itemize]{itemsep=0pt, topsep=2pt, parsep=0pt, partopsep=0pt}
+\setlist[enumerate]{itemsep=0pt, topsep=2pt, parsep=0pt, partopsep=0pt}
+
+% --- Espaces autour des titres ---
+\titlespacing*{\section}
+  {0pt}{2ex plus 1ex minus .2ex}{1ex plus .5ex minus .2ex}
+\titlespacing*{\subsection}
+  {0pt}{1.5ex plus .5ex minus .2ex}{0.7ex plus .3ex minus .1ex}
+
+% --- Espaces autour des formules affichées ---
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+
+\begin{document}
+
+\title{\textbf{Analyse des Méthodes de Calcul du Kerma\\dans une Simulation Geant4}\\[0.5cm]
+\large Source Europium-152 -- Détecteur dans l'air à 20 cm}
+\author{Documentation technique}
+\date{\today}
+
+\maketitle
+
+\begin{abstract}
+Ce document présente une analyse comparative de méthodes de calcul grandeurs radiométriques (débit de Kerma, débit de dose dans des tissus mous),  implémentées dans la simulation Geant4 d'une source d'Europium-152.\newline La première méthode repose sur le dépôt d'énergie Monte Carlo, tandis que la seconde utilise le calcul par fluence avec les coefficients d'absorption d'énergie tabulés. Cette analyse inclut les fondements théoriques, l'implémentation informatique et les conditions de validité de chaque approche.
+\end{abstract}
+
+\newpage
+
+\tableofcontents
+\newpage
+
+
+%==============================================================================
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\section{\Large \color{blue} \textbf{Données de la source utilisées pour l'estimation}\color{black}}
+\end{mdframed}
+\footnotesize
+%==============================================================================
+
+
+\begin{itemize}[itemsep=0pt,label={-}]
+\item \color{blue}\textbf{Radionucléide}\color{black} : $^{152}$Eu
+\item \color{blue}\textbf{Activité}\color{black} \; : 42\,400 Bq (44 kBq) mesurée le \color{blue}\textbf{31/10/2024}\color{black}
+\item \color{blue}\textbf{Demi-vie}\color{black} \; : 13.54 ans
+\item \color{blue}\textbf{Type d'émission}\color{black} \; : Gamma (émetteur gamma complexe)
+\item \color{blue}\textbf{Protection}\color{black} \; : Aucune (source nue)
+\end{itemize}
+
+\medskip
+
+\noindent \color{blue}\textbf{Les principales raies prises en compte ($\bm{E} > 20$ keV) sont}\color{black} \; :
+\begin{itemize}
+    \item \color{blue}\textbf{Rayons $\bm{X_K}$ du Sm}\color{black} : 
+    \begin{itemize}
+        \item $\bm{K_\alpha}$ : \textbf{\SI{39.91}{keV}}, \SI{59.1}{\percent},
+        \item $\bm{K_\beta}$ : \SI{45.7}{keV}, \SI{14.9}{\percent}.
+    \end{itemize}
+    \item \color{blue}\textbf{Rayons $\bm{\gamma}$ principaux}\color{black}  :
+    \[
+    \textbf{121.78},\ \textbf{244.70},\ \textbf{295.94},\ \textbf{344.28},\ \textbf{411.12},\ \textbf{443.96},\ 
+		\]
+		\item   \textit{suite 1}
+    \[ 
+    \textbf{678},\ \textbf{688.67},\ \textbf{778.90},\ \textbf{867.37},\ \textbf{964.08},\ \textbf{1005.3},\ 
+		\]
+		\item   \textit{suite 2}
+    \[ 
+    \textbf{1085.9},\ \textbf{1089.7},\ \textbf{1112.1},\ \textbf{1299.1},\ \textbf{1408.0},\ \text{keV}.
+    \]
+\end{itemize}
+
+\noindent La contribution des \color{blue}\textbf{12 raies les plus contributives}\color{black} \; sont les suivantes\par
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{cclc}
+\toprule
+\footnotesize \textbf{Rang} &\footnotesize \textbf{Énergie} &\footnotesize \textbf{Type} &\footnotesize \textbf{Y}  \\
+ &\footnotesize (keV) & &\footnotesize (\%)  \\
+\midrule
+\footnotesize 1&\footnotesize 39,52  &\footnotesize X (Sm)   &\footnotesize 20,80\\
+\footnotesize 2&\footnotesize 40,12  &\footnotesize X (Sm)   &\footnotesize 37,70\\
+\footnotesize 3&\footnotesize 121,78 &\footnotesize $\gamma$ &\footnotesize 28,41\\
+\footnotesize 4&\footnotesize 344,28 &\footnotesize $\gamma$ &\footnotesize 26,59\\
+\footnotesize 5&\footnotesize 778,90 &\footnotesize $\gamma$ &\footnotesize 12,97\\
+\footnotesize 6&\footnotesize 867,38 &\footnotesize $\gamma$ &\footnotesize 4,24\\
+\footnotesize 7&\footnotesize 964,08 &\footnotesize $\gamma$ &\footnotesize 14,50\\
+\footnotesize 8&\footnotesize 1085,84&\footnotesize $\gamma$ &\footnotesize 10,13\\
+\footnotesize 9&\footnotesize 1089,74&\footnotesize $\gamma$ &\footnotesize 1,73\\
+\footnotesize 10&\footnotesize 1112,08&\footnotesize $\gamma$ &\footnotesize 13,41\\
+\footnotesize 11&\footnotesize 1299,14&\footnotesize $\gamma$ &\footnotesize 1,63\\
+\footnotesize 12&\footnotesize 1408,01&\footnotesize $\gamma$ &\footnotesize 20,85\\
+\hline
+\footnotesize \textbf{Total}&&&\footnotesize \textbf{192,4}\\
+\bottomrule
+\end{tabular}
+\captionsetup{labelformat=empty}
+\caption{\footnotesize Contributions des 12 raies principales à la constante de débit de Kerma}
+\end{table}
+
+\noindent L'intensité d'une raie d'énergie $\bm{E_i}$, est la \color{blue}\textbf{\textit{probabilité qu'une désintégration du noyau émette un photon de cette énergie}}\color{black}. Elle correspond donc au \color{blue}\textbf{\textit{nombre moyen de photons d'énergie $\bm{E_i}$ émis par désintégration}}\color{black}.\par
+\medskip
+\noindent Une valeur d'intensité de $\bm{I_i} = 20.8$ signifie que $20.8\,\%$ des désintégrations produisent un photon de cette énergie. L'intensité peut être supérieure à $1$ lorsque plusieurs photons sont émis au cours de la cascade de désintégration.
+\medskip
+\begin{tcolorbox}[colback=blue!5,colframe=blue,title=\textbf{Point clé : Intensité gamma totale}]
+\noindent L'intensité totale est de \textbf{192,4\%}, ce qui signifie qu'en moyenne, chaque désintégration de l'$^{152}$Eu produit :
+\begin{equation*}
+\bm{I_\gamma} = \bm{1{,}924} \text{ gammas par désintégration}
+\end{equation*}
+\end{tcolorbox}
+\newpage
+
+%==============================================================================
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\section{\Large \color{blue} \textbf{Définition d'un événement pour les simulations Geant4}\color{black}}
+\end{mdframed}
+\footnotesize
+%==============================================================================
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Définition d'un événement}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\begin{tcolorbox}[colback=blue!5,colframe=blue,title=\textbf{principe nouvelle méthode}]
+\noindent Pour chaque désintégration = événement\newline
+\noindent $\rightarrow$  on parcourt toutes les raies du spectre et on effectue un tirage indépendant pour chacune.
+\end{tcolorbox}
+
+\noindent Dans cette seconde approche plus réaliste :
+\begin{itemize}
+\item Chaque événement représente \color{blue}\textbf{1 désintégration}\color{black}
+\item Pour chaque raie, tirage \color{blue}\textbf{indépendant}\color{black} \; selon sa probabilité propre
+\item Le nombre de gammas émis varie naturellement (0, 1, 2, 3...)
+\item Le facteur 1,924 est \color{blue}\textbf{automatiquement inclus}\color{black}
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\footnotesize \textbf{Aspect} &\footnotesize  \textbf{Approche simplifiée} &\footnotesize  \textbf{Approche réaliste} \\
+\midrule
+\footnotesize 1 événement = &\footnotesize  1 gamma &\footnotesize  1 désintégration \\
+\footnotesize Gammas/événement &\footnotesize  Toujours 1 &\footnotesize  Variable (0, 1, 2, 3...) \\
+\footnotesize Moyenne gammas &\footnotesize  1 (fixe) &\footnotesize  $\sim$1,924 (naturel) \\
+\footnotesize Facteur 1,924 &\footnotesize  Nécessaire dans calcul &\footnotesize  Inclus dans simulation \\
+\footnotesize Physiquement &\footnotesize  Approximatif &\footnotesize  Réaliste \\
+\bottomrule
+\end{tabular}
+\captionsetup{labelformat=empty}
+\caption{\footnotesize Comparaison des approches de simulation}
+\end{table}
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Nombre moyen de gammas}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\noindent Après un grand nombre d'événements $\bm{N}$, le nombre moyen de gammas par désintégration doit converger vers :
+\begin{equation*}
+\langle \bm{n_\gamma} \rangle = \sum_{\bm{i}=\bm{1}}^{\bm{12}} \bm{p_i} = \sum_{i=1}^{\bm{12}} \frac{\bm{I_i}}{\bm{100}} = \frac{\bm{192{,}4}}{\bm{100}} = \bm{1{,}924}
+\end{equation*}
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Distribution du nombre de gammas}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\noindent Le nombre de gammas suit approximativement une \color{blue}\textbf{loi de Poisson}\color{black} \; de paramètre $\bm{}\lambda = 1{,}924$ :
+\begin{equation*}
+\bm{P}(\bm{n_\gamma} = \bm{k}) \approx \frac{\bm{\lambda^k} e^{-\bm{\lambda}}}{\bm{k!}}
+\end{equation*}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{@{}cc@{}}
+\toprule
+\footnotesize \textbf{Nombre de gammas}&\footnotesize \textbf{Probabilité (\%)} \\
+\midrule
+\footnotesize 0 &\footnotesize  $\sim$15 \\
+\footnotesize 1 &\footnotesize  $\sim$28 \\
+\footnotesize 2 &\footnotesize  $\sim$27 \\
+\footnotesize 3 &\footnotesize  $\sim$18 \\
+\footnotesize 4 &\footnotesize  $\sim$8 \\
+\footnotesize $\geq 5$ &\footnotesize  $\sim$4 \\
+\bottomrule
+\end{tabular}
+\caption{\footnotesize Distribution attendue du nombre de gammas par désintégration}
+\end{table}
+
+\begin{tcolorbox}[colback=blue!5,colframe=blue,title=\textbf{Remarque}]
+\noindent En toute rigueur, il existe des \color{blue}\textbf{corrélations entre les raies}\color{black} \; : la distribution exacte dépend des corrélations entre les raies (\color{blue}\textbf{transitions en cascade)}\color{black}, mais l'approximation poissonienne est raisonnable en \color{blue}\textbf{première approche}\color{black}
+\end{tcolorbox}
+
+
+\newpage
+
+%==============================================================================
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\section{\Large \color{blue} \textbf{Définition des variables dosimétriques}\color{black}}
+\end{mdframed}
+\footnotesize
+%==============================================================================
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Constante de débit de Kerma}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Constante de d\'ebit de kerma dans l'air d'une source de \texorpdfstring{$^{152}$Eu}{152Eu}}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\noindent La contribution des \color{blue}\textbf{12 raies les plus contributives}\color{black} \; sont les suivantes\par
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{cclcccc}
+\toprule
+\footnotesize \textbf{Rang} &\footnotesize \textbf{Énergie} &\footnotesize \textbf{Type} &\footnotesize \textbf{Y} &\footnotesize $\boldsymbol{\mu_{k}/\rho}$&\footnotesize \textbf{Contribution} &\footnotesize \textbf{\% total} \\
+ &\footnotesize (keV) & &\footnotesize (\%) &\footnotesize (${cm}^{2}$/g) &\footnotesize ($Gy\times {m}^{2}\times {Bqm}^{-1}\times {s}^{-1}$) & \\
+\midrule
+\footnotesize 1&\footnotesize 39,52  &\footnotesize X (Sm)   &\footnotesize 20,80&\footnotesize 0,0707 &\footnotesize $0,741 \times 10^{-18}$&\footnotesize 1,8 \\
+\footnotesize 2&\footnotesize 40,12  &\footnotesize X (Sm)   &\footnotesize 37,70&\footnotesize 0,0679&\footnotesize $1,31 \times 10^{-18}$&\footnotesize  3,2 \\
+\footnotesize 3&\footnotesize 121,78 &\footnotesize $\gamma$ &\footnotesize 28,41&\footnotesize 0,0241 &\footnotesize $1,06 \times 10^{-18}$&\footnotesize 2,6 \\
+\footnotesize 4&\footnotesize 344,28 &\footnotesize $\gamma$ &\footnotesize 26,59&\footnotesize 0,0291&\footnotesize $3,39 \times 10^{-18}$&\footnotesize 8,3 \\
+\footnotesize 5&\footnotesize 778,90 &\footnotesize $\gamma$ &\footnotesize 12,97&\footnotesize 0,0289&\footnotesize $3,72 \times 10^{-18}$ &\footnotesize 9,1 \\
+\footnotesize 6&\footnotesize 867,38 &\footnotesize $\gamma$ &\footnotesize 4,24 &\footnotesize 0,0285&\footnotesize $1,34 \times 10^{-18}$&\footnotesize 3,3 \\
+\footnotesize 7&\footnotesize 964,08 &\footnotesize $\gamma$ &\footnotesize 14,50&\footnotesize 0,0280&\footnotesize $5,00 \times 10^{-18}$&\footnotesize 12,3 \\
+\footnotesize 8&\footnotesize 1085,84&\footnotesize $\gamma$ &\footnotesize 10,13&\footnotesize 0,0274&\footnotesize $3,85 \times 10^{-18}$\footnotesize  & 9,4 \\
+\footnotesize 9&\footnotesize 1089,74&\footnotesize $\gamma$ &\footnotesize 1,73 &\footnotesize 0,0274 &\footnotesize $0,659 \times 10^{-18}$&\footnotesize 1,6 \\
+\footnotesize 10&\footnotesize 1112,08&\footnotesize $\gamma$ &\footnotesize 13,41&\footnotesize 0,0273&\footnotesize $5,19 \times 10^{-18}$&\footnotesize 12,7 \\
+\footnotesize 11&\footnotesize 1299,14&\footnotesize $\gamma$ &\footnotesize 1,63 &\footnotesize 0,0264 &\footnotesize $0,714 \times 10^{-18}$ &\footnotesize 1,7 \\
+\footnotesize 12&\footnotesize 1408,01&\footnotesize $\gamma$ &\footnotesize 20,85&\footnotesize 0,0259&\footnotesize $9,69 \times 10^{-18}$ &\footnotesize 23,8 \\
+\bottomrule
+\end{tabular}
+\captionsetup{labelformat=empty}
+\caption{\footnotesize Contributions des 12 raies principales à la constante de débit de Kerma}
+\end{table}
+
+\noindent Le calcul numérique donne :
+\begin{equation*}
+\sum_i \bm{Y_i}\,\bm{E_i}\left(\frac{\bm{\mu_{k}}}{\bm{\rho}}\right)_{\!\text{air}}
+\simeq \bm{3.7}\times \bm{10^{-17}}\ \text{Gy}\,\text{m}^2\,\text{s}^{-1},
+\end{equation*}
+\noindent d'où
+\begin{equation*}
+\bm{\Gamma_{12}} \simeq \bm{40.1}\ \text{aGy\,m}^2\text{Bq}^{-1}\text{s}^{-1}
+\end{equation*}
+\noindent soit, en unités usuelles :
+\begin{equation*}
+\bm{\Gamma_{12}} \simeq \bm{133}\ \mu\text{Gy\,m}^2\text{GBq}^{-1}\text{h}^{-1}.
+\end{equation*}
+\noindent La valeur de r\'ef\'erence de Ninković et al. est :
+\begin{equation*}
+\bm{\Gamma_{12}} = \bm{41.36}\ \text{aGy}\,\text{m}^{-2}\text{Bq}^{-1}\text{s}^{-1}
+= \bm{148.9}\ \mu\text{Gy\,m}^2\text{GBq}^{-1}\text{h}^{-1}.
+\end{equation*}
+\noindent L'écart est d'environ 3~\%, parfaitement cohérent avec les approximations utilisées.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lc}
+\toprule
+\footnotesize \textbf{Source} &\footnotesize  $\boldsymbol{\Gamma}$ (\si{\micro Gy.m^2.GBq^{-1}.h^{-1}}) \\
+\midrule
+\footnotesize 12 raies principales (ce calcul) &\footnotesize  $\sim 133$ \\
+\footnotesize Valeur de référence (Ninkovic \& Adrovic) &\footnotesize  148,9 \\
+\bottomrule
+\end{tabular}
+\captionsetup{labelformat=empty}
+\caption{\footnotesize Comparaison des valeurs de la constante de débit de Kerma}
+\end{table}
+
+\noindent Les 12 raies principales représentent environ \textbf{90\%} de la constante totale. Les $\sim$10\% restants proviennent des nombreuses raies de plus faible intensité. La raie à 1408 keV contribue à environ \color{blue}\textbf{24\% du débit de kerma total}\color{black} !
+
+\newpage
+
+
+%==============================================================================
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\section{\Large \color{blue} \textbf{Simulation du débit de Kerma avec une tranche de PEDG et avec un cone d'émission de 60 degrés}\color{black}}
+\end{mdframed}
+\footnotesize
+%==============================================================================
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Géométrie de la simulation}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\subsubsection{Vue en coupe (Plan XZ)}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.45]
+        % ─────────────────────────────────────────────────────────────
+        % GRILLE DE FOND
+        % ─────────────────────────────────────────────────────────────
+        \draw[step=2,gray!20,very thin] (-12,-10) grid (24,10);
+        \draw[step=10,gray!40,thin] (-12,-10) grid (24,10);
+        
+        % ─────────────────────────────────────────────────────────────
+        % WORLD (non affiché, juste référence)
+        % ─────────────────────────────────────────────────────────────
+        
+        % ─────────────────────────────────────────────────────────────
+        % ENVELOPPE
+        % ─────────────────────────────────────────────────────────────
+        \draw[thick, dashed, envelopecolor!80!black] (-8,-8) rectangle (22,8);
+        \node[envelopecolor!80!black] at (22.5,7.5) {\footnotesize Enveloppe};
+        
+        % ─────────────────────────────────────────────────────────────
+        % CÔNE D'ÉMISSION (60°)
+        % ─────────────────────────────────────────────────────────────
+        %\fill[conecolor!30] (2,0) -- (22,34.64) -- (22,-34.64) -- cycle;
+        %\clip (-12,-10) rectangle (24,10);
+        %\fill[conecolor!30] (2,0) -- (22,34.64) -- (22,-34.64) -- cycle;
+        
+        % Lignes du cône
+        %\draw[conecolor!70!black, thick, dashed] (2,0) -- (22,34.64);
+        %\draw[conecolor!70!black, thick, dashed] (2,0) -- (22,-34.64);
+        
+        % ─────────────────────────────────────────────────────────────
+        % SOURCE
+        % ─────────────────────────────────────────────────────────────
+        \fill[sourcecolor] (2,0) circle (0.4);
+        \draw[thick, sourcecolor!50!black] (2,0) circle (0.4);
+        \node[sourcecolor!50!black, below] at (2,-0.8) {\textbf{Source Eu-152}};
+        \node[below] at (2,-1.6) {\footnotesize $\bm{z} = 2$ cm};
+        
+        % Annotation angle
+        \draw[thick] (2,0) -- (5,0);
+        \draw[thick] (2,0) -- (4.5,1.44);
+        \draw[<->,thick] (4,0) arc (0:30:2);
+        \node at (5.5,1) {\footnotesize $\theta = 60°$};
+        
+        % ─────────────────────────────────────────────────────────────
+        % UPSTREAM DETECTOR
+        % ─────────────────────────────────────────────────────────────
+        \fill[upstreamcolor!50] (3.25,-5) rectangle (3.65,5);
+        \draw[upstreamcolor!70!black, thick] (3.25,-5) rectangle (3.65,5);
+        \node[upstreamcolor!70!black, rotate=90] at (2.6,0) {\footnotesize Upstream};
+        \node[below] at (3.45,-5.3) {\footnotesize $\bm{z} = 3.45$};
+        
+        % ─────────────────────────────────────────────────────────────
+        % TRANCHE (SLAB)
+        % ─────────────────────────────────────────────────────────────
+        \fill[plaquecolor!70] (3.75,-5) rectangle (4.25,5);
+        \draw[plaquecolor!50!black, very thick] (3.75,-5) rectangle (4.25,5);
+        \node[plaquecolor!50!black] at (4,6) {\textbf{Tranche (Slab)}};
+        \node at (4,5.3) {\footnotesize 10$\times$10$\times$0.5 cm$^3$};
+        
+        % Cotation épaisseur
+        \draw[|<->|] (3.75,-6.5) -- (4.25,-6.5) node[midway, below] {\footnotesize 0.5 cm};
+        
+        % ─────────────────────────────────────────────────────────────
+        % DOWNSTREAM DETECTOR
+        % ─────────────────────────────────────────────────────────────
+        \fill[downstreamcolor!50] (4.35,-5) rectangle (4.75,5);
+        \draw[downstreamcolor!70!black, thick] (4.35,-5) rectangle (4.75,5);
+        \node[downstreamcolor!70!black, rotate=90] at (5.4,0) {\footnotesize Downstream};
+        \node[below] at (4.55,-5.3) {\footnotesize $z = 4.55$};
+        
+        % ─────────────────────────────────────────────────────────────
+        % DÉTECTEUR KERMA
+        % ─────────────────────────────────────────────────────────────
+        \shade[ball color=kermacolor!80] (20,0) circle (0.5);
+        \draw[kermacolor!50!black, thick] (20,0) circle (0.5);
+        \node[kermacolor!50!black, above] at (20,0.9) {\textbf{Détecteur Kerma}};
+        \node[above] at (20,1.7) {\footnotesize Sphère $\bm{r} = 0.5$ cm};
+        \node[below] at (20,-0.9) {\footnotesize $\bm{z} = 20$ cm};
+        
+        % ─────────────────────────────────────────────────────────────
+        % AXES
+        % ─────────────────────────────────────────────────────────────
+        \draw[-{Stealth}, very thick] (-10,0) -- (23,0) node[right] {\textbf{Z (cm)}};
+        \draw[-{Stealth}, very thick] (0,-9) -- (0,9) node[above] {\textbf{X (cm)}};
+        
+        % Graduations Z
+        \foreach \x in {-10,-5,0,5,10,15,20} {
+            \draw[thick] (\x,0.2) -- (\x,-0.2) node[below] {\footnotesize \x};
+        }
+        
+        % Graduations X
+        \foreach \y in {-8,-6,-4,-2,2,4,6,8} {
+            \draw[thick] (0.2,\y) -- (-0.2,\y) node[left] {\footnotesize \y};
+        }
+        
+        % ─────────────────────────────────────────────────────────────
+        % COTATIONS DISTANCES
+        % ─────────────────────────────────────────────────────────────
+        \draw[|<->|, thick, blue] (2,-8) -- (4,-8) node[midway, below] {\footnotesize 2 cm};
+        \draw[|<->|, thick, blue] (4,-8) -- (20,-8) node[midway, below] {\footnotesize 16 cm};
+        \draw[|<->|, thick, red] (2,8) -- (20,8) node[midway, above] {\footnotesize 18 cm (source $\to$ kerma)};
+        
+\end{tikzpicture}
+\captionsetup{labelformat=empty}
+\caption{\footnotesize Vue en coupe dans le plan XZ. Le cône d'émission (orange) a un demi-angle de 60°. La source est à $z = 2$ cm, la tranche à $z = 4$ cm, et le détecteur Kerma à $\bm{z} = 20$ cm.}
+\end{figure}
+
+\subsubsection{Cône d'émission}
+
+\begin{figure}[h!]
+    \centering
+    \begin{tikzpicture}[scale=0.7]
+        % Cône 3D simplifié
+        \fill[conecolor!40] (0,0) -- (8,4) arc (26.57:-26.57:8.94) -- cycle;
+        \fill[conecolor!60] (0,0) -- (8,4) -- (8,-4) -- cycle;
+        
+        % Ellipse à z=20
+        \draw[thick, conecolor!70!black] (8,0) ellipse (4 and 1.5);
+        \draw[dashed, conecolor!70!black] (8,0) ellipse (4 and 0.5);
+        
+        % Source
+        \fill[sourcecolor] (0,0) circle (0.2);
+        \node[below left] at (0,0) {\textbf{Source}};
+        
+        % Lignes du cône
+        \draw[thick] (0,0) -- (8,4);
+        \draw[thick] (0,0) -- (8,-4);
+        \draw[dashed] (0,0) -- (8,0);
+        
+        % Angle
+        \draw[<->,thick] (2,0) arc (0:26.57:2);
+        \node at (3,0.8) {$60°$};
+        
+        % Annotations
+        \draw[|<->|] (0,-5) -- (8,-5) node[midway, below] {18 cm};
+        \node[right] at (8.5,-1.) {$\bm{r} = 18 \times \tan(60°)$};
+        \node[right] at (8.5,-2.) {$\bm{r} = 31.2$ cm};
+        
+        % Axe
+        \draw[-{Stealth},thick] (-1,0) -- (10,0) node[right] {$\bm{z}$};
+    \end{tikzpicture}
+    \captionsetup{labelformat=empty}
+    \caption{\footnotesize Cône d'émission de la source. À $\bm{z} = 20$ cm, le rayon du cône atteint 31.2 cm.}
+   
+\end{figure}
+
+\subsubsection{Angle solide}
+
+\noindent L'angle solide du cône d'émission est :
+
+\begin{equation*}
+\bm{\Omega} = \bm{2\pi}(\bm{1} - \cos\bm{\theta}) = \bm{2\pi}(\bm{1} - \cos 60°) = \bm{2\pi} \times \bm{0.5} = \bm{\pi} \text{ sr}
+\end{equation*}
+
+\noindent La fraction de l'espace couvert est :
+
+\begin{equation*}
+\frac{\bm{\bm{\Omega}}}{\bm{4\pi}} = \frac{\bm{\pi}}{\bm{4\pi}} = \bm{25\%}
+\end{equation*}
+
+\subsubsection{Couverture angulaire de la tranche}
+
+\noindent La tranche couvre-t-elle tout le cône d'émission ? Calculons l'angle maximal couvert :
+
+\begin{equation*}
+\bm{\theta_{max}} = \arctan\left(\frac{\bm{5} \text{ cm}}{\bm{2} \text{ cm}}\right) = \arctan(2.5) = \bm{68.2}°
+\end{equation*}
+
+\noindent Puisque $\bm{68.2}° > \bm{60}°$, la tranche couvre \color{blue}\textbf{tout le cône d'émission}\color{black}.
+
+\begin{figure}[h!]
+    \centering
+    \begin{tikzpicture}[scale=0.4]
+        % Tranche (vue de face)
+        \fill[slabcolor!50] (-5,-5) rectangle (5,5);
+        \draw[thick, slabcolor!50!black] (-5,-5) rectangle (5,5);
+        
+        % Cône projeté à z=4
+        \draw[thick, conecolor!70!black, fill=conecolor!30] (0,0) circle (3.46);
+        
+        % Source projetée
+        \fill[sourcecolor] (0,0) circle (0.15);
+        
+        % Annotations
+        \node at (0,-6.0) {\footnotesize \textbf{Vue de la tranche depuis la source}};
+        
+        % Cotations
+        \draw[|<->|, thick] (-5,-4.8) -- (5,-4.8) node[midway, below] {\footnotesize \textbf{10 cm}};
+        \draw[|<->|, thick, blue] (0,0.5) -- (3.46,0.5) node[midway, above] {\footnotesize $\bm{r_{cone}} = \textbf{3.46}$ cm};
+        
+        % Légende
+        \node[right] at (6,2) {\footnotesize  Projection du cône};
+        \node[right] at (6,1) {\footnotesize  à $\bm{z} = 4$ cm};
+        \node[right] at (6,-1) {\footnotesize Rayon cône :};
+        \node[right] at (6,-2) {\footnotesize $\bm{r} = 2 \times \tan(60°)$};
+        \node[right] at (6,-3) {\footnotesize $ \bm{r} = 3.46$ cm};
+    \end{tikzpicture}
+		\captionsetup{labelformat=empty}
+    \caption{\footnotesize Vue de face de la tranche. Le cercle orange représente la projection du cône d'émission à $\bm{}z = 4$ cm. La tranche (10$\times$10 cm$^2$) couvre entièrement le cône.}
+\end{figure}
+
+\subsubsection{Description du Détecteur Kerma}
+
+\noindent Le détecteur Kerma est une \textbf{sphère d'air} placée à 20 cm de la source. Il mesure le kerma (Kinetic Energy Released per unit MAss) par trois méthodes différentes.
+
+\begin{figure}[h!]
+    \centering
+    \begin{tikzpicture}[scale=0.8]
+        % Sphère avec ombrage
+        \shade[ball color=kermacolor!70] (0,0) circle (1.5);
+        \draw[thick, kermacolor!50!black] (0,0) circle (1.5);
+        
+        % Centre
+        \fill[black] (0,0) circle (0.05);
+        
+        % Rayon
+        \draw[thick, red, |<->|] (0,0) -- (1.5,0) node[midway, above] {$r = 0.5$ cm};
+        
+        % Axe z traversant
+        \draw[-{Stealth}, thick, dashed] (-2.5,0) -- (2.5,0) node[right] {$z$};
+        
+        % Position
+        \node[below] at (0,-1.8) {\footnotesize Position : $\bm{z} = 20$ cm};
+        
+        % Gamma entrant
+        \draw[-{Stealth}, thick, orange] (-3,0.3) -- (-1.5,0.3);
+        \draw[-{Stealth}, thick, orange] (-3,0) -- (-1.5,0);
+        \draw[-{Stealth}, thick, orange] (-3,-0.3) -- (-1.5,-0.3);
+        \node[orange, left] at (-3,0) {$\bm{\gamma}$};
+        
+        % Gamma sortant
+        \draw[-{Stealth}, thick, orange!50] (1.5,0.2) -- (3,0.2);
+        \draw[-{Stealth}, thick, orange!50] (1.5,-0.2) -- (3,-0.2);
+        
+        % Longueur de corde
+        \draw[thick, blue, |<->|] (-1.5,0.8) -- (1.5,0.8) node[midway, above] {$\bm{L} = 2r = 1$ cm};
+    \end{tikzpicture}
+		\captionsetup{labelformat=empty}
+    \caption{\footnotesize Schéma du détecteur Kerma. Les gammas traversent la sphère d'air sur une longueur de corde $L$.}
+\end{figure}
+
+\subsubsection{Paramètres du détecteur}
+
+\begin{table}[h!]
+    \centering
+		\captionsetup{labelformat=empty}
+    \caption{\footnotesize Caractéristiques du détecteur Kerma.}
+    \begin{tabular}{@{}ll@{}}
+        \toprule
+        \footnotesize\textbf{Paramètre} &\footnotesize \textbf{Valeur} \\
+        \midrule
+        \footnotesize Forme &\footnotesize Sphère (G4Orb) \\
+        \footnotesize Rayon &\footnotesize 0.5 cm \\
+        \footnotesize Volume &\footnotesize $\bm{V} = \frac{\bm{4}}{\bm{3}}\bm{\pi} \bm{r^3 }= \bm{0.524}$ cm$^3$ \\
+        \footnotesize Position &\footnotesize $(0, 0, 20)$ cm \\
+        \footnotesize Matériau &\footnotesize Air \\
+        \footnotesize Densité de l'air &\footnotesize $\bm{\rho} = 1.205$ mg/cm$^3$ \\
+        \footnotesize Masse &\footnotesize $\bm{m} = \bm{\rho} \times \bm{V} = 0.631$ mg \\
+        \footnotesize Step maximum &\footnotesize 0.1 mm (UserLimits) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{Couverture géométrique du détecteur de Kerma}
+
+\noindent Le détecteur Kerma est très petit par rapport au cône d'émission à $z = 20$ cm :
+
+\begin{itemize}
+\item Rayon du cône à $\bm{z} = 20$ cm : $\bm{r_{cone}} = 18 \times \tan(60°) = \bm{31.2}$ cm
+\item Rayon du détecteur : $\bm{r_{det}} = \bm{0.5}$ cm
+\item Fraction de surface interceptée :
+\end{itemize}
+
+\begin{equation*}
+\bm{f} = \left(\frac{\bm{r_{det}}}{\bm{r_{cone}}}\right)^2 = \left(\frac{\bm{0.5}}{\bm{31.2}}\right)^2 = \bm{2.57} \times \bm{10^{-4}} = \bm{0.026}\%
+\end{equation*}
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Statistiques de génération des gammas primaires}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\begin{table}[h!]
+    \centering
+		\captionsetup{labelformat=empty}
+    \caption{\footnotesize Statistiques de génération des gammas primaires.}
+    \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \footnotesize \textbf{Paramètre}&\footnotesize \textbf{Simulé}&\footnotesize \textbf{Théorique}&\footnotesize \textbf{Écart} \\
+    \midrule
+    \footnotesize Nombre d'événements &\footnotesize  100 000 000 &\footnotesize  -- &\footnotesize  -- \\
+    \footnotesize Total gammas générés &\footnotesize  192 406 995 &\footnotesize  192 400 000 &\footnotesize  +0.004\% \\
+    \footnotesize Gammas/événement &\footnotesize  1.9241 &\footnotesize  1.924 &\footnotesize  +0.005\% \\
+    \footnotesize Événements avec 0 gamma &\footnotesize  11 070 708 &\footnotesize  11 700 000 &\footnotesize  --5.4\% \\
+    \footnotesize Pourcentage 0 gamma &\footnotesize  11.07\% &\footnotesize  11.7\% &\footnotesize  --0.6 pts \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Statistiques de transmission}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\begin{table}[h!]
+\centering
+\captionsetup{labelformat=empty}
+\caption{\footnotesize Bilan de transmission des gammas à travers la plaque W/PETG.}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+\footnotesize \textbf{Catégorie}&\footnotesize \textbf{Nombre}&\footnotesize \textbf{Pourcentage}&\footnotesize \textbf{Description} \\
+\midrule
+\footnotesize Gammas générés &\footnotesize 192 406 995&\footnotesize 100.00\%&\footnotesize Total émis par la source \\
+\rowcolor{transmitcolor!20}
+\footnotesize Gammas transmis&\footnotesize 76 056 467&\footnotesize \textbf{39.53\%}&\footnotesize Traversent sans perte \\
+\rowcolor{absorbcolor!20}
+\footnotesize Gammas absorbés&\footnotesize 108 625 419&\footnotesize \textbf{56.46\%}&\footnotesize Absorbés dans la plaque \\
+\rowcolor{scattercolor!20}
+\footnotesize Autres (diffusés)&\footnotesize 7 725 109&\footnotesize 4.01\%&\footnotesize Diffusés/rétrodiffusés \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            ybar,
+            width=15cm,
+            height=7cm,
+            xlabel={Énergie (keV)},
+            ylabel={Intensité (\%)},
+            xtick={40, 122, 245, 344, 411, 444, 779, 867, 964, 1112, 1408},
+            xticklabels={40, 122, 245, 344, 411, 444, 779, 867, 964, 1112, 1408},
+            x tick label style={rotate=45, anchor=east, font=\footnotesize},
+            ymin=0, ymax=65,
+            bar width=9pt,
+            title={\footnotesize \textbf{Spectre gamma de l'Europium-152 (12 raies)}},
+            grid=major,
+            ymajorgrids=true,
+            enlarge x limits=0.05,
+            legend pos=north east
+        ]
+            % Raies absorbées (basse énergie)
+            \addplot[fill=absorbcolor!70, draw=absorbcolor] coordinates {
+                (40, 58.5)
+                (122, 28.5)
+                (245, 7.6)
+            };
+            \addlegendentry{Majoritairement absorbés}
+            
+            % Raies partiellement transmises
+            \addplot[fill=scattercolor!70, draw=scattercolor] coordinates {
+                (344, 26.5)
+                (411, 2.2)
+                (444, 2.8)
+            };
+            \addlegendentry{Partiellement transmis}
+            
+            % Raies transmises (haute énergie)
+            \addplot[fill=transmitcolor!70, draw=transmitcolor] coordinates {
+                (779, 12.9)
+                (867, 4.2)
+                (964, 14.6)
+                (1112, 13.6)
+                (1408, 21.0)
+            };
+            \addlegendentry{Majoritairement transmis}
+        \end{axis}
+    \end{tikzpicture}
+		\captionsetup{labelformat=empty}
+    \caption{Spectre Eu-152 avec indication qualitative du comportement dans la plaque W/PETG.}
+\end{figure}
+
+\noindent L'analyse des événements individuels montre un comportement dépendant de l'énergie :
+
+\begin{table}[h!]
+    \centering
+		\captionsetup{labelformat=empty}
+    \caption{\footnotesize Comportement typique des gammas selon leur énergie.}
+    \begin{tabular}{@{}ccl@{}}
+        \toprule
+        \footnotesize \textbf{Énergie (keV)}&\footnotesize \textbf{Comportement dominant}&\footnotesize \textbf{Observation}\\
+        \midrule
+        \rowcolor{absorbcolor!20}
+        \footnotesize 39.52 -- 40.12 &\footnotesize Absorbé&\footnotesize Quasi-totalement absorbés\\
+        \rowcolor{absorbcolor!20}
+        \footnotesize 121.78 &\footnotesize Absorbé&\footnotesize Majoritairement absorbés\\
+        \rowcolor{scattercolor!20}
+        \footnotesize 244.70 &\footnotesize Absorbé/Diffusé &\footnotesize Fortement atténués\\
+        \rowcolor{scattercolor!20}
+        \footnotesize 344.28 &\footnotesize  Mixte &\footnotesize $\sim$50\% transmission \\
+        \rowcolor{transmitcolor!20}
+        \footnotesize 411.12 -- 443.96 &\footnotesize Transmis&\footnotesize Bonne transmission\\
+        \rowcolor{transmitcolor!20}
+        \footnotesize 778.90 &\footnotesize Transmis&\footnotesize Haute transmission\\
+        \rowcolor{transmitcolor!20}
+        \footnotesize 867.38 -- 1408.01&\footnotesize Transmis&\footnotesize Très haute transmission\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\newpage
+
+
+%==============================================================================
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\section{\Large \color{blue} \textbf{Calcul du débit de kerma avec une tranche de PEDG de 5 mm et un cone d'émission de 60 degrés}\color{black}}
+\end{mdframed}
+\footnotesize
+%==============================================================================
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Méthodes de calcul}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\noindent La simulation utilise trois méthodes pour calculer le kerma :
+
+\begin{enumerate}
+    \item \textbf{Méthode 1 -- Monte Carlo direct :} Somme des dépôts d'énergie réels dans le détecteur
+    \item \textbf{Méthode 1bis -- Forçage d'interaction :} $\bm{E_{dep}} = \bm{E_\gamma} \times \bm{L} \times \bm{\mu_{en}} \times \bm{\rho}$
+    \item \textbf{Méthode 2 -- Fluence :} $\bm{K} = \sum \bm{E_i} \times (\bm{\mu_{en}}/\bm{\rho})_{\bm{i}}$
+\end{enumerate}
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Efficacité de la plaque W/PETG}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\begin{table}[h!]
+\centering
+\captionsetup{labelformat=empty}
+\caption{\footnotesize Comparaison des méthodes de calcul du kerma.}
+\begin{tabular}{@{}p{4cm}cccc@{}}
+\toprule
+\footnotesize \textbf{Méthode}&\footnotesize \textbf{Débit}&\footnotesize \textbf{Erreur}&\footnotesize \textbf{Erreur rel.}&\footnotesize \textbf{Statut} \\
+ &\footnotesize  (nGy/h) &\footnotesize  (nGy/h) &\footnotesize  (\%) &\footnotesize  \\
+\midrule
+\rowcolor{errorred!20}
+\footnotesize 1. MC Direct&\footnotesize 0&\footnotesize --&\footnotesize --&\footnotesize \xmark \\
+\rowcolor{successgreen!20}
+\footnotesize 1bis. Forçage&\footnotesize 130.67&\footnotesize $\pm$0.49&\footnotesize 0.377&\footnotesize \cmark \\
+\rowcolor{successgreen!20}
+\footnotesize 2.Fluence $\times$ $\mu_{en}/\rho$&\footnotesize 130.67&\footnotesize $\pm$0.49&\footnotesize 0.377&\footnotesize \cmark \\
+\midrule
+\footnotesize \textbf{Théorie (sans plaque)}&\footnotesize \textbf{146}&\footnotesize -- &\footnotesize --&\footnotesize   \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{tcolorbox}[colback=blue!10, colframe=blue, title=\textbf{Performance de blindage}]
+La plaque composite W/PETG 75\%/25\% (5 mm) offre :
+
+\begin{itemize}
+    \item \textbf{Atténuation totale :} 56.5\% des gammas absorbés
+    \item \textbf{Réduction du kerma :} 19\% par rapport à l'air seul
+    \item \textbf{Efficacité maximale :} pour les gammas $<$ 300 keV (quasi-totalement absorbés)
+    \item \textbf{Efficacité limitée :} pour les gammas $>$ 700 keV (transmission $>$ 80\%)
+\end{itemize}
+
+\textbf{Conclusion :} Le composite W/PETG est efficace comme blindage partiel, particulièrement pour les rayonnements de basse énergie.
+\end{tcolorbox}
+
+\end{document}

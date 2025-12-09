@@ -1,0 +1,916 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================================
+% PACKAGES
+% ============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usepackage{pgfplots}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{siunitx}
+\usepackage{hyperref}
+
+% Configuration
+\geometry{margin=2.5cm}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns,arrows.meta,calc,positioning,shapes.geometric,decorations.pathreplacing,3d,shadings}
+
+% Couleurs personnalisées
+\definecolor{sourcecolor}{RGB}{255,100,100}
+\definecolor{plaquecolor}{RGB}{100,200,100}
+\definecolor{upstreamcolor}{RGB}{100,150,255}
+\definecolor{downstreamcolor}{RGB}{255,100,100}
+\definecolor{kermacolor}{RGB}{100,255,255}
+\definecolor{aircolor}{RGB}{220,240,255}
+\definecolor{conecolor}{RGB}{255,200,150}
+\definecolor{worldcolor}{RGB}{240,240,240}
+\definecolor{envelopecolor}{RGB}{200,220,255}
+\definecolor{tungstencolor}{RGB}{150,150,180}
+
+% En-tête
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Description Géométrique}
+\fancyhead[R]{Simulation Geant4 -- Plaque W/PETG}
+\fancyfoot[C]{\thepage}
+
+\begin{document}
+
+% ============================================================================
+% PAGE DE TITRE
+% ============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    
+    {\huge\bfseries Description de la Géométrie\par}
+    \vspace{0.5cm}
+    {\Large Simulation Geant4 -- Mesure du Kerma\par}
+    \vspace{0.3cm}
+    {\large Plaque W/PETG 75\%/25\% -- Source Europium-152\par}
+    
+    \vspace{1.5cm}
+    
+    % Schéma simplifié en page de titre
+    \begin{tikzpicture}[scale=0.8]
+        % Fond
+        \fill[aircolor!30] (-6,-3) rectangle (8,3);
+        
+        % Cône d'émission
+        \fill[conecolor!40] (0,0) -- (7,4) -- (7,-4) -- cycle;
+        \fill[conecolor!40] (0,0) -- (-2,1.15) -- (-2,-1.15) -- cycle;
+        
+        % Source
+        \fill[sourcecolor] (0,0) circle (0.2);
+        \node[below] at (0,-0.4) {\textbf{Source}};
+        \node[below] at (0,-0.8) {\footnotesize z = 2 cm};
+        
+        % Plaque W/PETG
+        \fill[plaquecolor!70] (1.5,-2.5) rectangle (1.75,2.5);
+        \draw[thick, plaquecolor!50!black] (1.5,-2.5) rectangle (1.75,2.5);
+        \node[above] at (1.625,2.7) {\textbf{W/PETG}};
+        \node[below] at (1.625,-2.7) {\footnotesize z = 4 cm};
+        
+        % Détecteur Kerma
+        \shade[ball color=kermacolor!70] (6,0) circle (0.4);
+        \draw[thick] (6,0) circle (0.4);
+        \node[above] at (6,0.6) {\textbf{Kerma}};
+        \node[below] at (6,-0.6) {\footnotesize z = 20 cm};
+        
+        % Axe z
+        \draw[-{Stealth},thick] (-2,0) -- (7.5,0) node[right] {$z$};
+        
+        % Angle du cône
+        \draw[dashed] (0,0) -- (3,1.73);
+        \draw[<->] (1.5,0) arc (0:60:1.5);
+        \node at (2.2,0.7) {$60°$};
+        
+        % Distances
+        \draw[|<->|,thick] (0,-3.5) -- (1.625,-3.5) node[midway,below] {2 cm};
+        \draw[|<->|,thick] (1.625,-3.5) -- (6,-3.5) node[midway,below] {16 cm};
+    \end{tikzpicture}
+    
+    \vspace{1.5cm}
+    
+    \begin{tcolorbox}[colback=blue!5, colframe=blue!50, width=12cm]
+        \centering
+        \begin{tabular}{ll}
+            \textbf{Version Geant4 :} & 11.x (MT) \\
+            \textbf{Liste de physique :} & FTFP\_BERT + Livermore EM \\
+            \textbf{Source :} & Europium-152 (12 raies gamma) \\
+            \textbf{Matériau plaque :} & W/PETG 75\%/25\% ($\rho \approx 4.24$ g/cm$^3$) \\
+            \textbf{Angle d'émission :} & Cône de demi-angle 60° \\
+        \end{tabular}
+    \end{tcolorbox}
+    
+    \vfill
+    {\large \today\par}
+\end{titlepage}
+
+% ============================================================================
+% TABLE DES MATIÈRES
+% ============================================================================
+\tableofcontents
+\newpage
+
+% ============================================================================
+% SECTION 1 : VUE D'ENSEMBLE
+% ============================================================================
+\section{Vue d'ensemble de la géométrie}
+
+\subsection{Description générale}
+
+La simulation modélise une source d'\textbf{Europium-152} émettant des photons gamma vers une plaque composite \textbf{W/PETG} (tungstène/PETG en proportions massiques 75\%/25\%). Un détecteur sphérique mesure le kerma dans l'air à une distance de 20 cm de la source.
+
+L'axe principal de la simulation est \textbf{l'axe Z}, qui correspond à la direction de propagation du faisceau.
+
+\subsection{Vue en coupe (Plan XZ)}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.45]
+        % ─────────────────────────────────────────────────────────────
+        % GRILLE DE FOND
+        % ─────────────────────────────────────────────────────────────
+        \draw[step=2,gray!20,very thin] (-12,-10) grid (24,10);
+        \draw[step=10,gray!40,thin] (-12,-10) grid (24,10);
+        
+        % ─────────────────────────────────────────────────────────────
+        % ENVELOPPE
+        % ─────────────────────────────────────────────────────────────
+        \draw[thick, dashed, envelopecolor!80!black] (-8,-8) rectangle (22,8);
+        \node[envelopecolor!80!black] at (22.5,7.5) {\footnotesize Enveloppe};
+        
+        % ─────────────────────────────────────────────────────────────
+        % CÔNE D'ÉMISSION (60°)
+        % ─────────────────────────────────────────────────────────────
+        \fill[conecolor!30] (2,0) -- (22,34.64) -- (22,-34.64) -- cycle;
+        \clip (-12,-10) rectangle (24,10);
+        \fill[conecolor!30] (2,0) -- (22,34.64) -- (22,-34.64) -- cycle;
+        
+        % Lignes du cône
+        \draw[conecolor!70!black, thick, dashed] (2,0) -- (22,34.64);
+        \draw[conecolor!70!black, thick, dashed] (2,0) -- (22,-34.64);
+        
+        % ─────────────────────────────────────────────────────────────
+        % SOURCE
+        % ─────────────────────────────────────────────────────────────
+        \fill[sourcecolor] (2,0) circle (0.4);
+        \draw[thick, sourcecolor!50!black] (2,0) circle (0.4);
+        \node[sourcecolor!50!black, below] at (2,-0.8) {\textbf{Source Eu-152}};
+        \node[below] at (2,-1.6) {\footnotesize $z = 2$ cm};
+        
+        % Annotation angle
+        \draw[thick] (2,0) -- (5,0);
+        \draw[thick] (2,0) -- (4.5,1.44);
+        \draw[<->,thick] (4,0) arc (0:30:2);
+        \node at (5.5,1) {\footnotesize $\theta = 60°$};
+        
+        % ─────────────────────────────────────────────────────────────
+        % UPSTREAM DETECTOR
+        % ─────────────────────────────────────────────────────────────
+        \fill[upstreamcolor!50] (3.25,-6) rectangle (3.45,6);
+        \draw[upstreamcolor!70!black, thick] (3.25,-6) rectangle (3.45,6);
+        \node[upstreamcolor!70!black, rotate=90] at (2.6,0) {\footnotesize Upstream};
+        \node[below] at (3.35,-6.3) {\footnotesize $z = 3.35$};
+        
+        % ─────────────────────────────────────────────────────────────
+        % PLAQUE W/PETG
+        % ─────────────────────────────────────────────────────────────
+        \fill[plaquecolor!70] (3.75,-5) rectangle (4.25,5);
+        \draw[plaquecolor!50!black, very thick] (3.75,-5) rectangle (4.25,5);
+        \node[plaquecolor!50!black] at (4,6) {\textbf{Plaque W/PETG}};
+        \node at (4,5.3) {\footnotesize 10$\times$10$\times$0.5 cm$^3$};
+        
+        % Cotation épaisseur
+        \draw[|<->|] (3.75,-7) -- (4.25,-7) node[midway, below] {\footnotesize 5 mm};
+        
+        % ─────────────────────────────────────────────────────────────
+        % DOWNSTREAM DETECTOR
+        % ─────────────────────────────────────────────────────────────
+        \fill[downstreamcolor!50] (4.55,-6) rectangle (4.75,6);
+        \draw[downstreamcolor!70!black, thick] (4.55,-6) rectangle (4.75,6);
+        \node[downstreamcolor!70!black, rotate=90] at (5.4,0) {\footnotesize Downstream};
+        \node[below] at (4.65,-6.3) {\footnotesize $z = 4.65$};
+        
+        % ─────────────────────────────────────────────────────────────
+        % DÉTECTEUR KERMA
+        % ─────────────────────────────────────────────────────────────
+        \shade[ball color=kermacolor!80] (20,0) circle (0.5);
+        \draw[kermacolor!50!black, thick] (20,0) circle (0.5);
+        \node[kermacolor!50!black, above] at (20,0.9) {\textbf{Détecteur Kerma}};
+        \node[above] at (20,1.7) {\footnotesize Sphère $r = 0.5$ cm};
+        \node[below] at (20,-0.9) {\footnotesize $z = 20$ cm};
+        
+        % ─────────────────────────────────────────────────────────────
+        % AXES
+        % ─────────────────────────────────────────────────────────────
+        \draw[-{Stealth}, very thick] (-10,0) -- (23,0) node[right] {\textbf{Z (cm)}};
+        \draw[-{Stealth}, very thick] (0,-9) -- (0,9) node[above] {\textbf{X (cm)}};
+        
+        % Graduations Z
+        \foreach \x in {-10,-5,0,5,10,15,20} {
+            \draw[thick] (\x,0.2) -- (\x,-0.2) node[below] {\footnotesize \x};
+        }
+        
+        % Graduations X
+        \foreach \y in {-8,-6,-4,-2,2,4,6,8} {
+            \draw[thick] (0.2,\y) -- (-0.2,\y) node[left] {\footnotesize \y};
+        }
+        
+        % ─────────────────────────────────────────────────────────────
+        % COTATIONS DISTANCES
+        % ─────────────────────────────────────────────────────────────
+        \draw[|<->|, thick, blue] (2,-8.5) -- (4,-8.5) node[midway, below] {\footnotesize 2 cm};
+        \draw[|<->|, thick, blue] (4,-8.5) -- (20,-8.5) node[midway, below] {\footnotesize 16 cm};
+        \draw[|<->|, thick, red] (2,8.5) -- (20,8.5) node[midway, above] {\footnotesize 18 cm (source $\to$ kerma)};
+        
+    \end{tikzpicture}
+    \caption{Vue en coupe dans le plan XZ. Le cône d'émission (orange) a un demi-angle de 60°. La source est à $z = 2$ cm, la plaque W/PETG à $z = 4$ cm, et le détecteur Kerma à $z = 20$ cm.}
+    \label{fig:coupe_xz}
+\end{figure}
+
+% ============================================================================
+% SECTION 2 : HIÉRARCHIE DES VOLUMES
+% ============================================================================
+\section{Hiérarchie des volumes}
+
+\subsection{Arbre des volumes Geant4}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        level 1/.style={sibling distance=6cm, level distance=2cm},
+        level 2/.style={sibling distance=3cm, level distance=2cm},
+        every node/.style={draw, rounded corners, minimum width=2.5cm, minimum height=0.8cm, align=center},
+        edge from parent/.style={draw, thick, -{Stealth}}
+    ]
+        \node[fill=worldcolor] {World\\400$\times$400$\times$400 cm$^3$\\Air}
+            child {node[fill=envelopecolor!50] {Enveloppe\\80$\times$80$\times$80 cm$^3$\\Air}
+                child {node[fill=upstreamcolor!50] {Upstream\\Detector\\$z = 3.35$ cm}}
+                child {node[fill=plaquecolor!70] {Plaque\\W/PETG\\$z = 4$ cm}}
+                child {node[fill=downstreamcolor!50] {Downstream\\Detector\\$z = 4.65$ cm}}
+                child {node[fill=kermacolor!50] {Kerma\\Detector\\$z = 20$ cm}}
+            };
+    \end{tikzpicture}
+    \caption{Hiérarchie des volumes dans la simulation Geant4. Tous les volumes filles sont contenus dans l'Enveloppe, elle-même dans le World.}
+    \label{fig:hierarchie}
+\end{figure}
+
+\subsection{Tableau récapitulatif des volumes}
+
+\begin{table}[H]
+    \centering
+    \caption{Paramètres géométriques de tous les volumes.}
+    \begin{tabular}{@{}llccl@{}}
+        \toprule
+        \textbf{Volume} & \textbf{Forme} & \textbf{Dimensions} & \textbf{Position Z} & \textbf{Matériau} \\
+        \midrule
+        World & Boîte & 400$\times$400$\times$400 cm$^3$ & 0 (centre) & Air \\
+        Enveloppe & Boîte & 80$\times$80$\times$80 cm$^3$ & 0 (centre) & Air \\
+        \midrule
+        Plaque (PlaqueAir) & Boîte & 10$\times$10$\times$0.5 cm$^3$ & 4 cm & W/PETG 75/25 \\
+        Upstream Detector & Boîte & 12$\times$12$\times$0.2 cm$^3$ & 3.35 cm & Air \\
+        Downstream Detector & Boîte & 12$\times$12$\times$0.2 cm$^3$ & 4.65 cm & Air \\
+        Kerma Detector & Sphère & $r = 0.5$ cm & 20 cm & Air \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% ============================================================================
+% SECTION 3 : SOURCE
+% ============================================================================
+\section{Source Europium-152}
+
+\subsection{Paramètres de la source}
+
+\begin{table}[H]
+    \centering
+    \caption{Caractéristiques de la source gamma.}
+    \begin{tabular}{@{}ll@{}}
+        \toprule
+        \textbf{Paramètre} & \textbf{Valeur} \\
+        \midrule
+        Radionucléide & Europium-152 (Eu-152) \\
+        Type de source & Ponctuelle \\
+        Position & $(0, 0, 2)$ cm \\
+        Demi-angle du cône & $\theta = 60°$ \\
+        Direction principale & $+Z$ \\
+        Nombre de raies & 12 (39.5 keV à 1408 keV) \\
+        Intensité totale & 192.4\% \\
+        Gammas moyens par désintégration & 1.924 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Cône d'émission}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.7]
+        % Cône 3D simplifié
+        \fill[conecolor!40] (0,0) -- (8,4) arc (26.57:-26.57:8.94) -- cycle;
+        \fill[conecolor!60] (0,0) -- (8,4) -- (8,-4) -- cycle;
+        
+        % Ellipse à z=20
+        \draw[thick, conecolor!70!black] (8,0) ellipse (4 and 1.5);
+        \draw[dashed, conecolor!70!black] (8,0) ellipse (4 and 0.5);
+        
+        % Source
+        \fill[sourcecolor] (0,0) circle (0.2);
+        \node[below left] at (0,0) {\textbf{Source}};
+        
+        % Lignes du cône
+        \draw[thick] (0,0) -- (8,4);
+        \draw[thick] (0,0) -- (8,-4);
+        \draw[dashed] (0,0) -- (8,0);
+        
+        % Angle
+        \draw[<->,thick] (2,0) arc (0:26.57:2);
+        \node at (3,0.8) {$60°$};
+        
+        % Annotations
+        \draw[|<->|] (0,-5) -- (8,-5) node[midway, below] {18 cm};
+        \node[right] at (8.5,0) {$r = 18 \times \tan(60°)$};
+        \node[right] at (8.5,-0.7) {$r = 31.2$ cm};
+        
+        % Axe
+        \draw[-{Stealth},thick] (-1,0) -- (10,0) node[right] {$z$};
+    \end{tikzpicture}
+    \caption{Cône d'émission de la source. À $z = 20$ cm, le rayon du cône atteint 31.2 cm.}
+    \label{fig:cone}
+\end{figure}
+
+L'angle solide du cône d'émission est :
+\begin{equation}
+    \Omega = 2\pi(1 - \cos\theta) = 2\pi(1 - \cos 60°) = 2\pi \times 0.5 = \pi \text{ sr}
+\end{equation}
+
+La fraction de l'espace couvert est :
+\begin{equation}
+    \frac{\Omega}{4\pi} = \frac{\pi}{4\pi} = 25\%
+\end{equation}
+
+\subsection{Spectre gamma Eu-152}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            ybar,
+            width=14cm,
+            height=7cm,
+            xlabel={Énergie (keV)},
+            ylabel={Intensité (\%)},
+            xtick={40, 122, 245, 344, 411, 444, 779, 867, 964, 1112, 1408},
+            xticklabels={40, 122, 245, 344, 411, 444, 779, 867, 964, 1112, 1408},
+            x tick label style={rotate=45, anchor=east, font=\footnotesize},
+            ymin=0, ymax=65,
+            bar width=8pt,
+            title={\textbf{Spectre gamma de l'Europium-152}},
+            grid=major,
+            ymajorgrids=true,
+            enlarge x limits=0.05
+        ]
+            \addplot[fill=orange!70, draw=orange!90] coordinates {
+                (40, 58.5)
+                (122, 28.5)
+                (245, 7.6)
+                (344, 26.5)
+                (411, 2.2)
+                (444, 2.8)
+                (779, 12.9)
+                (867, 4.2)
+                (964, 14.6)
+                (1112, 13.6)
+                (1408, 21.0)
+            };
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Spectre des émissions gamma de l'Eu-152. La raie à 40 keV combine deux raies X proches (40.12 et 39.52 keV).}
+    \label{fig:spectre}
+\end{figure}
+
+% ============================================================================
+% SECTION 4 : PLAQUE W/PETG
+% ============================================================================
+\section{Plaque composite W/PETG}
+
+\subsection{Composition du matériau}
+
+Le matériau de la plaque est un composite \textbf{tungstène/PETG} avec les proportions massiques suivantes :
+
+\begin{table}[H]
+    \centering
+    \caption{Composition du mélange W/PETG.}
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        \textbf{Composant} & \textbf{Fraction massique} & \textbf{Densité} & \textbf{Formule} \\
+        \midrule
+        Tungstène (W) & 75\% & 19.30 g/cm$^3$ & W \\
+        PETG & 25\% & 1.27 g/cm$^3$ & C$_{10}$H$_8$O$_4$ \\
+        \midrule
+        \textbf{Mélange} & 100\% & \textbf{4.24 g/cm$^3$} & -- \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+La densité du mélange est calculée par la règle des mélanges :
+\begin{equation}
+    \frac{1}{\rho_{mix}} = \frac{w_W}{\rho_W} + \frac{w_{PETG}}{\rho_{PETG}} = \frac{0.75}{19.30} + \frac{0.25}{1.27} = 0.236 \text{ cm}^3/\text{g}
+\end{equation}
+\begin{equation}
+    \rho_{mix} = \frac{1}{0.236} \approx 4.24 \text{ g/cm}^3
+\end{equation}
+
+\subsection{Géométrie de la plaque}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=1.2]
+        % Vue 3D de la plaque
+        \tdplotsetmaincoords{70}{120}
+        \begin{scope}[tdplot_main_coords]
+            % Faces de la boîte
+            \fill[plaquecolor!80] (0,0,0) -- (5,0,0) -- (5,5,0) -- (0,5,0) -- cycle;
+            \fill[plaquecolor!60] (5,0,0) -- (5,0,0.25) -- (5,5,0.25) -- (5,5,0) -- cycle;
+            \fill[plaquecolor!40] (0,5,0) -- (5,5,0) -- (5,5,0.25) -- (0,5,0.25) -- cycle;
+            
+            % Arêtes
+            \draw[thick] (0,0,0) -- (5,0,0) -- (5,5,0) -- (0,5,0) -- cycle;
+            \draw[thick] (5,0,0) -- (5,0,0.25) -- (5,5,0.25) -- (5,5,0);
+            \draw[thick] (0,5,0) -- (0,5,0.25) -- (5,5,0.25);
+            \draw[thick] (0,0,0.25) -- (5,0,0.25);
+            \draw[thick] (0,0,0.25) -- (0,5,0.25);
+            \draw[thick] (0,0,0) -- (0,0,0.25);
+            
+            % Cotations
+            \draw[|<->|, thick] (0,-0.5,0) -- (5,-0.5,0) node[midway, below] {10 cm};
+            \draw[|<->|, thick] (5.5,0,0) -- (5.5,5,0) node[midway, right] {10 cm};
+            \draw[|<->|, thick] (5.5,5,0) -- (5.5,5,0.25) node[midway, right] {5 mm};
+            
+            % Axes
+            \draw[-{Stealth}, thick] (-1,2.5,0.125) -- (7,2.5,0.125) node[right] {$z$};
+        \end{scope}
+        
+        % Annotation
+        \node at (3,-2) {\textbf{Dimensions : } $10 \times 10 \times 0.5$ cm$^3$};
+        \node at (3,-2.7) {\textbf{Matériau : } W/PETG 75\%/25\%};
+    \end{tikzpicture}
+    \caption{Vue 3D de la plaque W/PETG. L'épaisseur (5 mm) est selon l'axe Z.}
+    \label{fig:plaque_3d}
+\end{figure}
+
+\subsection{Paramètres de la plaque}
+
+\begin{table}[H]
+    \centering
+    \caption{Caractéristiques géométriques de la plaque.}
+    \begin{tabular}{@{}ll@{}}
+        \toprule
+        \textbf{Paramètre} & \textbf{Valeur} \\
+        \midrule
+        Dimensions (X $\times$ Y $\times$ Z) & $10 \times 10 \times 0.5$ cm$^3$ \\
+        Volume & 50 cm$^3$ \\
+        Position du centre & $(0, 0, 4)$ cm \\
+        Face avant (Z min) & $z = 3.75$ cm \\
+        Face arrière (Z max) & $z = 4.25$ cm \\
+        Matériau & W/PETG 75\%/25\% \\
+        Densité & 4.24 g/cm$^3$ \\
+        Masse & $\approx 212$ g \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Couverture angulaire}
+
+La plaque couvre-t-elle tout le cône d'émission ? Calculons l'angle maximal couvert :
+
+\begin{equation}
+    \theta_{max} = \arctan\left(\frac{5 \text{ cm}}{2 \text{ cm}}\right) = \arctan(2.5) = 68.2°
+\end{equation}
+
+Puisque $68.2° > 60°$, la plaque couvre \textbf{tout le cône d'émission}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.8]
+        % Plaque (vue de face)
+        \fill[plaquecolor!50] (-5,-5) rectangle (5,5);
+        \draw[thick, plaquecolor!50!black] (-5,-5) rectangle (5,5);
+        
+        % Cône projeté à z=4
+        \draw[thick, conecolor!70!black, fill=conecolor!30] (0,0) circle (3.46);
+        
+        % Source projetée
+        \fill[sourcecolor] (0,0) circle (0.15);
+        
+        % Annotations
+        \node at (0,-6.5) {\textbf{Vue de la plaque depuis la source}};
+        
+        % Cotations
+        \draw[|<->|, thick] (-5,-5.8) -- (5,-5.8) node[midway, below] {10 cm};
+        \draw[|<->|, thick, blue] (0,0) -- (3.46,0) node[midway, above] {$r_{cone} = 3.46$ cm};
+        
+        % Légende
+        \node[right] at (6,2) {\textcolor{conecolor!70!black}{Projection du cône}};
+        \node[right] at (6,1) {\textcolor{conecolor!70!black}{à $z = 4$ cm}};
+        \node[right] at (6,-1) {Rayon cône :};
+        \node[right] at (6,-2) {$r = 2 \times \tan(60°)$};
+        \node[right] at (6,-3) {$r = 3.46$ cm};
+    \end{tikzpicture}
+    \caption{Vue de face de la plaque. Le cercle orange représente la projection du cône d'émission à $z = 4$ cm. La plaque (10$\times$10 cm$^2$) couvre entièrement le cône.}
+    \label{fig:plaque_front}
+\end{figure}
+
+% ============================================================================
+% SECTION 5 : PLANS DE COMPTAGE
+% ============================================================================
+\section{Plans de comptage}
+
+\subsection{Description}
+
+Deux plans de détection sont placés de part et d'autre de la plaque pour compter les gammas entrants et sortants.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.9]
+        % Zone de la plaque
+        \fill[plaquecolor!30] (3.75,-4) rectangle (4.25,4);
+        
+        % Upstream
+        \fill[upstreamcolor!50] (3.25,-4) rectangle (3.45,4);
+        \draw[upstreamcolor!80!black, thick] (3.25,-4) rectangle (3.45,4);
+        
+        % Plaque
+        \fill[plaquecolor!70] (3.75,-4) rectangle (4.25,4);
+        \draw[plaquecolor!60!black, very thick] (3.75,-4) rectangle (4.25,4);
+        
+        % Downstream
+        \fill[downstreamcolor!50] (4.55,-4) rectangle (4.75,4);
+        \draw[downstreamcolor!80!black, thick] (4.55,-4) rectangle (4.75,4);
+        
+        % Cotations verticales
+        \draw[|<->|] (3.25,4.5) -- (3.45,4.5) node[midway, above] {\footnotesize 2 mm};
+        \draw[|<->|] (3.75,4.5) -- (4.25,4.5) node[midway, above] {\footnotesize 5 mm};
+        \draw[|<->|] (4.55,4.5) -- (4.75,4.5) node[midway, above] {\footnotesize 2 mm};
+        
+        % Gaps
+        \draw[<->] (3.45,-4.8) -- (3.75,-4.8) node[midway, below] {\tiny 3mm};
+        \draw[<->] (4.25,-4.8) -- (4.55,-4.8) node[midway, below] {\tiny 3mm};
+        
+        % Labels
+        \node[upstreamcolor!80!black, rotate=90] at (2.8,0) {\textbf{Upstream}};
+        \node[plaquecolor!60!black] at (4,0) {\textbf{W/PETG}};
+        \node[downstreamcolor!80!black, rotate=90] at (5.2,0) {\textbf{Downstream}};
+        
+        % Positions Z
+        \node[below] at (3.35,-5) {$z = 3.35$ cm};
+        \node[below] at (4,-5.5) {$z = 4$ cm};
+        \node[below] at (4.65,-5) {$z = 4.65$ cm};
+        
+        % Axe
+        \draw[-{Stealth}, thick] (2,0) -- (6,0) node[right] {$z$};
+        
+        % Gammas
+        \draw[-{Stealth}, thick, green!60!black] (1.5,1) -- (3.2,1);
+        \draw[-{Stealth}, thick, green!60!black] (1.5,0) -- (3.2,0);
+        \draw[-{Stealth}, thick, green!60!black] (1.5,-1) -- (3.2,-1);
+        \node[green!60!black] at (1,0) {$\gamma$};
+        
+        \draw[-{Stealth}, thick, red!60!black] (4.8,0.5) -- (6.5,0.5);
+        \draw[-{Stealth}, thick, red!60!black] (4.8,-0.5) -- (6.5,-0.5);
+        \node[red!60!black] at (7,0) {$\gamma$};
+    \end{tikzpicture}
+    \caption{Disposition des plans de comptage autour de la plaque W/PETG. Les gammas sont comptés à l'entrée (Upstream) et à la sortie (Downstream).}
+    \label{fig:plans_comptage}
+\end{figure}
+
+\subsection{Paramètres des plans de comptage}
+
+\begin{table}[H]
+    \centering
+    \caption{Caractéristiques des plans de comptage.}
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        \textbf{Paramètre} & \textbf{Upstream} & \textbf{Downstream} \\
+        \midrule
+        Dimensions (X $\times$ Y) & 12 $\times$ 12 cm$^2$ & 12 $\times$ 12 cm$^2$ \\
+        Épaisseur (Z) & 2 mm & 2 mm \\
+        Position Z (centre) & 3.35 cm & 4.65 cm \\
+        Distance à la plaque & 3 mm & 3 mm \\
+        Matériau & Air & Air \\
+        Couleur & Bleu & Rouge \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% ============================================================================
+% SECTION 6 : DÉTECTEUR KERMA
+% ============================================================================
+\section{Détecteur Kerma}
+
+\subsection{Description}
+
+Le détecteur Kerma est une \textbf{sphère d'air} placée à 20 cm de la source. Il mesure le kerma (Kinetic Energy Released per unit MAss) par trois méthodes différentes.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=1.5]
+        % Sphère avec ombrage
+        \shade[ball color=kermacolor!70] (0,0) circle (1.5);
+        \draw[thick, kermacolor!50!black] (0,0) circle (1.5);
+        
+        % Centre
+        \fill[black] (0,0) circle (0.05);
+        
+        % Rayon
+        \draw[thick, red, |<->|] (0,0) -- (1.5,0) node[midway, above] {$r = 0.5$ cm};
+        
+        % Axe z traversant
+        \draw[-{Stealth}, thick, dashed] (-2.5,0) -- (2.5,0) node[right] {$z$};
+        
+        % Position
+        \node[below] at (0,-1.8) {Position : $z = 20$ cm};
+        
+        % Gamma entrant
+        \draw[-{Stealth}, thick, orange] (-3,0.3) -- (-1.5,0.3);
+        \draw[-{Stealth}, thick, orange] (-3,0) -- (-1.5,0);
+        \draw[-{Stealth}, thick, orange] (-3,-0.3) -- (-1.5,-0.3);
+        \node[orange, left] at (-3,0) {$\gamma$};
+        
+        % Gamma sortant
+        \draw[-{Stealth}, thick, orange!50] (1.5,0.2) -- (3,0.2);
+        \draw[-{Stealth}, thick, orange!50] (1.5,-0.2) -- (3,-0.2);
+        
+        % Longueur de corde
+        \draw[thick, blue, |<->|] (-1.5,0.8) -- (1.5,0.8) node[midway, above] {$L = 2r = 1$ cm};
+    \end{tikzpicture}
+    \caption{Schéma du détecteur Kerma. Les gammas traversent la sphère d'air sur une longueur de corde $L$.}
+    \label{fig:kerma_detail}
+\end{figure}
+
+\subsection{Paramètres du détecteur}
+
+\begin{table}[H]
+    \centering
+    \caption{Caractéristiques du détecteur Kerma.}
+    \begin{tabular}{@{}ll@{}}
+        \toprule
+        \textbf{Paramètre} & \textbf{Valeur} \\
+        \midrule
+        Forme & Sphère (G4Orb) \\
+        Rayon & 0.5 cm \\
+        Volume & $V = \frac{4}{3}\pi r^3 = 0.524$ cm$^3$ \\
+        Position & $(0, 0, 20)$ cm \\
+        Matériau & Air \\
+        Densité de l'air & $\rho = 1.205$ mg/cm$^3$ \\
+        Masse & $m = \rho \times V = 0.631$ mg \\
+        Step maximum & 0.1 mm (UserLimits) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Couverture géométrique}
+
+Le détecteur Kerma est petit par rapport au cône d'émission à $z = 20$ cm :
+
+\begin{itemize}
+    \item Rayon du cône à $z = 20$ cm : $r_{cone} = 18 \times \tan(60°) = 31.2$ cm
+    \item Rayon du détecteur : $r_{det} = 0.5$ cm
+    \item Fraction de surface interceptée :
+\end{itemize}
+
+\begin{equation}
+    f = \left(\frac{r_{det}}{r_{cone}}\right)^2 = \left(\frac{0.5}{31.2}\right)^2 = 2.57 \times 10^{-4} = 0.026\%
+\end{equation}
+
+% ============================================================================
+% SECTION 7 : DISTANCES CARACTÉRISTIQUES
+% ============================================================================
+\section{Distances caractéristiques}
+
+\subsection{Schéma récapitulatif}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.5]
+        % Ligne principale
+        \draw[very thick] (0,0) -- (20,0);
+        
+        % Points et labels
+        \foreach \x/\label/\name in {
+            2/Source/above,
+            3.35/Up/below,
+            3.75/{}/below,
+            4/Plaque/above,
+            4.25/{}/below,
+            4.65/Down/below,
+            20/Kerma/above
+        } {
+            \fill (\x,0) circle (0.15);
+            \node[\name] at (\x,0.5) {\footnotesize \label};
+        }
+        
+        % Graduations
+        \foreach \x in {0,2,4,6,8,10,12,14,16,18,20} {
+            \draw (\x,0.2) -- (\x,-0.2);
+            \node[below] at (\x,-0.4) {\tiny \x};
+        }
+        
+        % Distances
+        \draw[|<->|, thick, blue] (2,-1.5) -- (3.75,-1.5) node[midway, below] {\footnotesize 1.75};
+        \draw[|<->|, thick, red] (2,-2.5) -- (4,-2.5) node[midway, below] {\footnotesize 2.0};
+        \draw[|<->|, thick, green!60!black] (3.75,-3.5) -- (4.25,-3.5) node[midway, below] {\footnotesize 0.5};
+        \draw[|<->|, thick, orange] (4.25,-1.5) -- (20,-1.5) node[midway, below] {\footnotesize 15.75};
+        \draw[|<->|, thick, purple] (2,-4.5) -- (20,-4.5) node[midway, below] {\footnotesize 18.0};
+        
+        % Axe
+        \node[right] at (21,0) {$z$ (cm)};
+    \end{tikzpicture}
+    \caption{Distances caractéristiques le long de l'axe Z (en cm).}
+    \label{fig:distances}
+\end{figure}
+
+\subsection{Tableau des distances}
+
+\begin{table}[H]
+    \centering
+    \caption{Récapitulatif des distances (en cm).}
+    \begin{tabular}{@{}lc@{}}
+        \toprule
+        \textbf{Trajet} & \textbf{Distance (cm)} \\
+        \midrule
+        Source $\to$ Face avant plaque & 1.75 \\
+        Source $\to$ Centre plaque & 2.00 \\
+        Source $\to$ Face arrière plaque & 2.25 \\
+        Épaisseur plaque & 0.50 \\
+        \midrule
+        Source $\to$ Upstream & 1.35 \\
+        Source $\to$ Downstream & 2.65 \\
+        Gap Upstream--Plaque & 0.30 \\
+        Gap Plaque--Downstream & 0.30 \\
+        \midrule
+        Source $\to$ Kerma & 18.00 \\
+        Plaque $\to$ Kerma & 16.00 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% ============================================================================
+% SECTION 8 : VUE 3D
+% ============================================================================
+\section{Vue 3D isométrique}
+
+\begin{figure}[H]
+    \centering
+    \tdplotsetmaincoords{70}{120}
+    \begin{tikzpicture}[scale=0.35, tdplot_main_coords]
+        % ─────────────────────────────────────────────────────────────
+        % AXES
+        % ─────────────────────────────────────────────────────────────
+        \draw[-{Stealth}, thick] (0,0,0) -- (25,0,0) node[anchor=north east]{$Z$};
+        \draw[-{Stealth}, thick] (0,0,0) -- (0,12,0) node[anchor=north west]{$Y$};
+        \draw[-{Stealth}, thick] (0,0,0) -- (0,0,12) node[anchor=south]{$X$};
+        
+        % ─────────────────────────────────────────────────────────────
+        % SOURCE
+        % ─────────────────────────────────────────────────────────────
+        \shade[ball color=sourcecolor] (2,0,0) circle (0.4);
+        \node[below] at (2,-1,0) {\footnotesize Source};
+        
+        % ─────────────────────────────────────────────────────────────
+        % CÔNE D'ÉMISSION (simplifié)
+        % ─────────────────────────────────────────────────────────────
+        \draw[conecolor!70!black, thick, dashed] (2,0,0) -- (20,10,10);
+        \draw[conecolor!70!black, thick, dashed] (2,0,0) -- (20,10,-10);
+        \draw[conecolor!70!black, thick, dashed] (2,0,0) -- (20,-10,10);
+        \draw[conecolor!70!black, thick, dashed] (2,0,0) -- (20,-10,-10);
+        
+        % ─────────────────────────────────────────────────────────────
+        % UPSTREAM DETECTOR
+        % ─────────────────────────────────────────────────────────────
+        \fill[upstreamcolor!50, opacity=0.7] (3.35,-6,-6) -- (3.35,6,-6) -- (3.35,6,6) -- (3.35,-6,6) -- cycle;
+        \draw[upstreamcolor!80!black] (3.35,-6,-6) -- (3.35,6,-6) -- (3.35,6,6) -- (3.35,-6,6) -- cycle;
+        
+        % ─────────────────────────────────────────────────────────────
+        % PLAQUE W/PETG
+        % ─────────────────────────────────────────────────────────────
+        % Face avant
+        \fill[plaquecolor!70, opacity=0.8] (3.75,-5,-5) -- (3.75,5,-5) -- (3.75,5,5) -- (3.75,-5,5) -- cycle;
+        % Face arrière
+        \fill[plaquecolor!50, opacity=0.8] (4.25,-5,-5) -- (4.25,5,-5) -- (4.25,5,5) -- (4.25,-5,5) -- cycle;
+        % Face du haut
+        \fill[plaquecolor!60, opacity=0.8] (3.75,5,-5) -- (4.25,5,-5) -- (4.25,5,5) -- (3.75,5,5) -- cycle;
+        % Face latérale
+        \fill[plaquecolor!40, opacity=0.8] (3.75,-5,5) -- (4.25,-5,5) -- (4.25,5,5) -- (3.75,5,5) -- cycle;
+        
+        \draw[plaquecolor!50!black, thick] (3.75,-5,-5) -- (3.75,5,-5) -- (3.75,5,5) -- (3.75,-5,5) -- cycle;
+        \draw[plaquecolor!50!black, thick] (4.25,-5,-5) -- (4.25,5,-5) -- (4.25,5,5) -- (4.25,-5,5) -- cycle;
+        \draw[plaquecolor!50!black, thick] (3.75,-5,-5) -- (4.25,-5,-5);
+        \draw[plaquecolor!50!black, thick] (3.75,5,-5) -- (4.25,5,-5);
+        \draw[plaquecolor!50!black, thick] (3.75,5,5) -- (4.25,5,5);
+        \draw[plaquecolor!50!black, thick] (3.75,-5,5) -- (4.25,-5,5);
+        
+        \node[above] at (4,6,0) {\footnotesize W/PETG};
+        
+        % ─────────────────────────────────────────────────────────────
+        % DOWNSTREAM DETECTOR
+        % ─────────────────────────────────────────────────────────────
+        \fill[downstreamcolor!50, opacity=0.7] (4.65,-6,-6) -- (4.65,6,-6) -- (4.65,6,6) -- (4.65,-6,6) -- cycle;
+        \draw[downstreamcolor!80!black] (4.65,-6,-6) -- (4.65,6,-6) -- (4.65,6,6) -- (4.65,-6,6) -- cycle;
+        
+        % ─────────────────────────────────────────────────────────────
+        % DÉTECTEUR KERMA
+        % ─────────────────────────────────────────────────────────────
+        \shade[ball color=kermacolor!70] (20,0,0) circle (0.8);
+        \draw[kermacolor!50!black, thick] (20,0,0) circle (0.8);
+        \node[above] at (20,2,0) {\footnotesize Kerma};
+        
+        % ─────────────────────────────────────────────────────────────
+        % LÉGENDE
+        % ─────────────────────────────────────────────────────────────
+        \node at (12,-8,0) {\footnotesize Vue 3D isométrique de la géométrie};
+        
+    \end{tikzpicture}
+    \caption{Vue 3D isométrique de la géométrie complète. La source (rouge) émet vers la plaque W/PETG (vert), encadrée par les plans de comptage (bleu/rouge). Le détecteur Kerma (cyan) est à $z = 20$ cm.}
+    \label{fig:vue_3d}
+\end{figure}
+
+% ============================================================================
+% SECTION 9 : ATTÉNUATION ATTENDUE
+% ============================================================================
+\section{Atténuation attendue dans la plaque W/PETG}
+
+\subsection{Coefficients d'atténuation}
+
+Pour le mélange W/PETG (75\%/25\%), le coefficient d'atténuation massique est une combinaison pondérée :
+
+\begin{equation}
+    \left(\frac{\mu}{\rho}\right)_{mix} = w_W \cdot \left(\frac{\mu}{\rho}\right)_W + w_{PETG} \cdot \left(\frac{\mu}{\rho}\right)_{PETG}
+\end{equation}
+
+\subsection{Transmission théorique}
+
+La transmission à travers la plaque d'épaisseur $x = 0.5$ cm est :
+\begin{equation}
+    T = e^{-\mu \cdot x} = e^{-(\mu/\rho) \cdot \rho_{mix} \cdot x}
+\end{equation}
+
+Pour les principales raies de l'Eu-152 :
+
+\begin{table}[H]
+    \centering
+    \caption{Transmission attendue pour les principales raies gamma (estimation).}
+    \begin{tabular}{@{}ccc@{}}
+        \toprule
+        \textbf{Énergie (keV)} & \textbf{$\mu/\rho$ approx. (cm$^2$/g)} & \textbf{Transmission (\%)} \\
+        \midrule
+        40 & $\sim$50 & $<$0.01\% \\
+        122 & $\sim$5 & $\sim$0.002\% \\
+        344 & $\sim$0.8 & $\sim$18\% \\
+        779 & $\sim$0.15 & $\sim$73\% \\
+        1408 & $\sim$0.06 & $\sim$88\% \\
+        \bottomrule
+    \end{tabular}
+    
+    \vspace{3pt}
+    {\footnotesize Note : Valeurs approximatives. Le tungstène domine l'atténuation.}
+\end{table}
+
+\begin{tcolorbox}[colback=orange!10, colframe=orange!70!black, title=\textbf{Observation importante}]
+Le composite W/PETG avec 75\% de tungstène en masse devrait produire une \textbf{atténuation significative}, surtout pour les photons de basse énergie (40-122 keV). 
+
+Contrairement à l'air, ce matériau dense ($\rho \approx 4.24$ g/cm$^3$) absorbera une grande partie du faisceau.
+\end{tcolorbox}
+
+% ============================================================================
+% SECTION 10 : RÉSUMÉ
+% ============================================================================
+\section{Résumé de la géométrie}
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!50, title=\textbf{Paramètres clés de la simulation}]
+\begin{tabular}{@{}ll@{}}
+    \textbf{Source :} & Eu-152, position $(0, 0, 2)$ cm, cône 60° \\
+    \textbf{Plaque :} & W/PETG 75\%/25\%, 10$\times$10$\times$0.5 cm$^3$, $z = 4$ cm \\
+    \textbf{Densité mélange :} & $\rho_{mix} \approx 4.24$ g/cm$^3$ \\
+    \textbf{Détecteurs comptage :} & 12$\times$12$\times$0.2 cm$^3$, gap 3 mm \\
+    \textbf{Détecteur Kerma :} & Sphère air $r = 0.5$ cm, $z = 20$ cm \\
+    \textbf{Distance source-kerma :} & 18 cm \\
+    \textbf{Physique :} & FTFP\_BERT + Livermore EM \\
+    \textbf{Cuts :} & 0.1 mm ($\gamma$, $e^-$, $e^+$, proton) \\
+\end{tabular}
+\end{tcolorbox}
+
+\end{document}

@@ -1,0 +1,7 @@
+# Macro pour exécuter une simulation simple
+
+# Initialiser
+/run/initialize
+
+# Lancer la simulation
+/run/beamOn 1000000
