@@ -1,0 +1,826 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================================
+% PACKAGES
+% ============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usepackage{pgfplots}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{siunitx}
+\usepackage{hyperref}
+
+% Configuration
+\geometry{margin=2.5cm}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns,arrows.meta,calc,positioning,shapes.geometric,decorations.pathreplacing,3d,shadings}
+
+% Couleurs personnalisées
+\definecolor{sourcecolor}{RGB}{255,100,100}
+\definecolor{plaquecolor}{RGB}{100,200,100}
+\definecolor{upstreamcolor}{RGB}{100,150,255}
+\definecolor{downstreamcolor}{RGB}{255,100,100}
+\definecolor{kermacolor}{RGB}{100,255,255}
+\definecolor{aircolor}{RGB}{220,240,255}
+\definecolor{conecolor}{RGB}{255,200,150}
+\definecolor{worldcolor}{RGB}{240,240,240}
+\definecolor{envelopecolor}{RGB}{200,220,255}
+\definecolor{tungstencolor}{RGB}{150,150,180}
+\definecolor{oldcolor}{RGB}{180,180,180}
+
+% En-tête
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Nouvelle Géométrie}
+\fancyhead[R]{Simulation Geant4 -- Plaque W/PETG 2 cm}
+\fancyfoot[C]{\thepage}
+
+\begin{document}
+
+% ============================================================================
+% PAGE DE TITRE
+% ============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    
+    {\huge\bfseries Description de la Géométrie\par}
+    \vspace{0.5cm}
+    {\Large Simulation Geant4 -- Mesure du Kerma\par}
+    \vspace{0.3cm}
+    {\large\textcolor{red}{\textbf{VERSION MODIFIÉE -- Plaque 2 cm}}\par}
+    
+    \vspace{1.5cm}
+    
+    % Schéma simplifié en page de titre
+    \begin{tikzpicture}[scale=0.8]
+        % Fond
+        \fill[aircolor!30] (-6,-3) rectangle (9,3);
+        
+        % Cône d'émission
+        \fill[conecolor!40] (0,0) -- (8,4.62) -- (8,-4.62) -- cycle;
+        \fill[conecolor!40] (0,0) -- (-2,1.15) -- (-2,-1.15) -- cycle;
+        
+        % Source
+        \fill[sourcecolor] (0,0) circle (0.2);
+        \node[below] at (0,-0.4) {\textbf{Source}};
+        \node[below] at (0,-0.8) {\footnotesize z = 2 cm};
+        
+        % Plaque W/PETG (2 cm d'épaisseur)
+        \fill[plaquecolor!70] (1.5,-2.5) rectangle (2.5,2.5);
+        \draw[thick, plaquecolor!50!black] (1.5,-2.5) rectangle (2.5,2.5);
+        \node[above] at (2,2.7) {\textbf{W/PETG}};
+        \node[above] at (2,3.2) {\textcolor{red}{\textbf{2 cm}}};
+        \node[below] at (2,-2.7) {\footnotesize z = 4.75 cm};
+        
+        % Détecteur Kerma
+        \shade[ball color=kermacolor!70] (7,0) circle (0.4);
+        \draw[thick] (7,0) circle (0.4);
+        \node[above] at (7,0.6) {\textbf{Kerma}};
+        \node[below] at (7,-0.6) {\footnotesize z = 21.5 cm};
+        
+        % Axe z
+        \draw[-{Stealth},thick] (-2,0) -- (8.5,0) node[right] {$z$};
+        
+        % Angle du cône
+        \draw[dashed] (0,0) -- (3,1.73);
+        \draw[<->] (1.5,0) arc (0:60:1.5);
+        \node at (2.2,0.7) {$60°$};
+        
+        % Distances
+        \draw[|<->|,thick,blue] (0,-3.5) -- (1.5,-3.5) node[midway,below] {\footnotesize 1.75 cm};
+        \draw[|<->|,thick,red] (1.5,-4.2) -- (2.5,-4.2) node[midway,below] {\footnotesize \textbf{2 cm}};
+        \draw[|<->|,thick,blue] (2.5,-3.5) -- (7,-3.5) node[midway,below] {\footnotesize 15.75 cm};
+    \end{tikzpicture}
+    
+    \vspace{1.5cm}
+    
+    \begin{tcolorbox}[colback=red!5, colframe=red!50, width=12cm]
+        \centering
+        \textbf{Modification principale :}\\[5pt]
+        Épaisseur plaque : \textbf{5 mm $\to$ 2 cm} ($\times$4)\\[10pt]
+        \begin{tabular}{ll}
+            \textbf{Face avant :} & z = 3.75 cm (inchangée) \\
+            \textbf{Face arrière :} & z = 5.75 cm (était 4.25) \\
+            \textbf{Détecteur Kerma :} & z = 21.5 cm (était 20) \\
+        \end{tabular}
+    \end{tcolorbox}
+    
+    \vfill
+    {\large \today\par}
+\end{titlepage}
+
+% ============================================================================
+% TABLE DES MATIÈRES
+% ============================================================================
+\tableofcontents
+\newpage
+
+% ============================================================================
+% SECTION 1 : VUE D'ENSEMBLE
+% ============================================================================
+\section{Vue d'ensemble de la nouvelle géométrie}
+
+\subsection{Modifications apportées}
+
+La géométrie a été modifiée pour augmenter l'épaisseur de la plaque W/PETG de \textbf{5 mm à 2 cm}, tout en conservant :
+\begin{itemize}
+    \item La distance entre la source et la face d'entrée de la plaque
+    \item La distance entre la face de sortie et le détecteur Kerma
+    \item L'espacement entre les plans de comptage et les faces de la plaque
+\end{itemize}
+
+\subsection{Vue en coupe comparative (Plan XZ)}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.42]
+        % ─────────────────────────────────────────────────────────────
+        % GRILLE DE FOND
+        % ─────────────────────────────────────────────────────────────
+        \draw[step=2,gray!20,very thin] (-4,-10) grid (26,10);
+        \draw[step=10,gray!40,thin] (-4,-10) grid (26,10);
+        
+        % ─────────────────────────────────────────────────────────────
+        % ANCIENNE GÉOMÉTRIE (gris pointillé)
+        % ─────────────────────────────────────────────────────────────
+        \draw[oldcolor, thick, dashed] (3.75,-5) rectangle (4.25,5);
+        \node[oldcolor] at (4,-6.5) {\footnotesize (ancien 5mm)};
+        \draw[oldcolor, dashed] (20,0) circle (0.5);
+        \node[oldcolor] at (20,-1.5) {\footnotesize (ancien)};
+        
+        % ─────────────────────────────────────────────────────────────
+        % CÔNE D'ÉMISSION (60°)
+        % ─────────────────────────────────────────────────────────────
+        \fill[conecolor!30] (2,0) -- (24,38.1) -- (24,-38.1) -- cycle;
+        \clip (-4,-10) rectangle (26,10);
+        \fill[conecolor!30] (2,0) -- (24,38.1) -- (24,-38.1) -- cycle;
+        
+        % Lignes du cône
+        \draw[conecolor!70!black, thick, dashed] (2,0) -- (24,38.1);
+        \draw[conecolor!70!black, thick, dashed] (2,0) -- (24,-38.1);
+        
+        % ─────────────────────────────────────────────────────────────
+        % SOURCE
+        % ─────────────────────────────────────────────────────────────
+        \fill[sourcecolor] (2,0) circle (0.4);
+        \draw[thick, sourcecolor!50!black] (2,0) circle (0.4);
+        \node[sourcecolor!50!black, below] at (2,-0.8) {\textbf{Source Eu-152}};
+        \node[below] at (2,-1.6) {\footnotesize $z = 2$ cm};
+        
+        % ─────────────────────────────────────────────────────────────
+        % UPSTREAM DETECTOR (inchangé)
+        % ─────────────────────────────────────────────────────────────
+        \fill[upstreamcolor!50] (3.25,-6) rectangle (3.45,6);
+        \draw[upstreamcolor!70!black, thick] (3.25,-6) rectangle (3.45,6);
+        \node[upstreamcolor!70!black, rotate=90] at (2.6,0) {\footnotesize Upstream};
+        \node[below] at (3.35,-6.3) {\footnotesize $z = 3.45$};
+        
+        % ─────────────────────────────────────────────────────────────
+        % NOUVELLE PLAQUE W/PETG (2 cm)
+        % ─────────────────────────────────────────────────────────────
+        \fill[plaquecolor!70] (3.75,-5) rectangle (5.75,5);
+        \draw[plaquecolor!50!black, very thick] (3.75,-5) rectangle (5.75,5);
+        \node[plaquecolor!50!black] at (4.75,6.5) {\textbf{Plaque W/PETG}};
+        \node[red] at (4.75,5.7) {\textbf{2 cm}};
+        
+        % Cotation épaisseur
+        \draw[|<->|, red, thick] (3.75,-7.5) -- (5.75,-7.5) node[midway, below] {\footnotesize \textbf{2 cm}};
+        
+        % ─────────────────────────────────────────────────────────────
+        % DOWNSTREAM DETECTOR (déplacé)
+        % ─────────────────────────────────────────────────────────────
+        \fill[downstreamcolor!50] (6.05,-6) rectangle (6.25,6);
+        \draw[downstreamcolor!70!black, thick] (6.05,-6) rectangle (6.25,6);
+        \node[downstreamcolor!70!black, rotate=90] at (6.9,0) {\footnotesize Downstream};
+        \node[below] at (6.15,-6.3) {\footnotesize $z = 6.05$};
+        
+        % ─────────────────────────────────────────────────────────────
+        % DÉTECTEUR KERMA (déplacé)
+        % ─────────────────────────────────────────────────────────────
+        \shade[ball color=kermacolor!80] (21.5,0) circle (0.5);
+        \draw[kermacolor!50!black, thick] (21.5,0) circle (0.5);
+        \node[kermacolor!50!black, above] at (21.5,0.9) {\textbf{Détecteur Kerma}};
+        \node[above] at (21.5,1.7) {\footnotesize Sphère $r = 0.5$ cm};
+        \node[below] at (21.5,-0.9) {\footnotesize $z = 21.5$ cm};
+        
+        % ─────────────────────────────────────────────────────────────
+        % AXES
+        % ─────────────────────────────────────────────────────────────
+        \draw[-{Stealth}, very thick] (-2,0) -- (25,0) node[right] {\textbf{Z (cm)}};
+        \draw[-{Stealth}, very thick] (0,-9) -- (0,9) node[above] {\textbf{X (cm)}};
+        
+        % Graduations Z
+        \foreach \x in {0,5,10,15,20} {
+            \draw[thick] (\x,0.2) -- (\x,-0.2) node[below] {\footnotesize \x};
+        }
+        
+        % Graduations X
+        \foreach \y in {-8,-6,-4,-2,2,4,6,8} {
+            \draw[thick] (0.2,\y) -- (-0.2,\y) node[left] {\footnotesize \y};
+        }
+        
+        % ─────────────────────────────────────────────────────────────
+        % COTATIONS DISTANCES CONSERVÉES
+        % ─────────────────────────────────────────────────────────────
+        \draw[|<->|, thick, blue] (2,-8.5) -- (3.75,-8.5) node[midway, below] {\footnotesize 1.75 cm};
+        \draw[|<->|, thick, blue] (5.75,-8.5) -- (21.5,-8.5) node[midway, below] {\footnotesize 15.75 cm};
+        \draw[|<->|, thick, purple] (2,8.5) -- (21.5,8.5) node[midway, above] {\footnotesize 19.5 cm (source $\to$ kerma)};
+        
+    \end{tikzpicture}
+    \caption{Vue en coupe dans le plan XZ -- Nouvelle géométrie avec plaque de 2 cm. Les éléments gris pointillés montrent l'ancienne position.}
+    \label{fig:coupe_xz_new}
+\end{figure}
+
+% ============================================================================
+% SECTION 2 : HIÉRARCHIE DES VOLUMES
+% ============================================================================
+\section{Hiérarchie des volumes}
+
+\subsection{Arbre des volumes Geant4}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        level 1/.style={sibling distance=6cm, level distance=2cm},
+        level 2/.style={sibling distance=3cm, level distance=2cm},
+        every node/.style={draw, rounded corners, minimum width=2.5cm, minimum height=0.8cm, align=center},
+        edge from parent/.style={draw, thick, -{Stealth}}
+    ]
+        \node[fill=worldcolor] {World\\400$\times$400$\times$400 cm$^3$\\Air}
+            child {node[fill=envelopecolor!50] {Enveloppe\\80$\times$80$\times$80 cm$^3$\\Air}
+                child {node[fill=upstreamcolor!50] {Upstream\\Detector\\$z = 3.45$ cm}}
+                child {node[fill=plaquecolor!70, text=black] {Plaque\\W/PETG \textcolor{red}{\textbf{2 cm}}\\$z = 4.75$ cm}}
+                child {node[fill=downstreamcolor!50] {Downstream\\Detector\\$z = 6.05$ cm}}
+                child {node[fill=kermacolor!50] {Kerma\\Detector\\$z = 21.5$ cm}}
+            };
+    \end{tikzpicture}
+    \caption{Hiérarchie des volumes -- Nouvelle géométrie.}
+    \label{fig:hierarchie_new}
+\end{figure}
+
+\subsection{Tableau récapitulatif des volumes}
+
+\begin{table}[H]
+    \centering
+    \caption{Paramètres géométriques de tous les volumes (nouvelle configuration).}
+    \begin{tabular}{@{}llccl@{}}
+        \toprule
+        \textbf{Volume} & \textbf{Forme} & \textbf{Dimensions} & \textbf{Position Z} & \textbf{Matériau} \\
+        \midrule
+        World & Boîte & 400$\times$400$\times$400 cm$^3$ & 0 (centre) & Air \\
+        Enveloppe & Boîte & 80$\times$80$\times$80 cm$^3$ & 0 (centre) & Air \\
+        \midrule
+        \rowcolor{red!10}
+        Plaque (PlaqueWPETG) & Boîte & 10$\times$10$\times$\textbf{2} cm$^3$ & \textbf{4.75} cm & W/PETG 75/25 \\
+        Upstream Detector & Boîte & 12$\times$12$\times$0.2 cm$^3$ & 3.45 cm & Air \\
+        \rowcolor{yellow!10}
+        Downstream Detector & Boîte & 12$\times$12$\times$0.2 cm$^3$ & \textbf{6.05} cm & Air \\
+        \rowcolor{yellow!10}
+        Kerma Detector & Sphère & $r = 0.5$ cm & \textbf{21.5} cm & Air \\
+        \bottomrule
+    \end{tabular}
+    
+    \vspace{5pt}
+    {\footnotesize Les lignes colorées indiquent les modifications par rapport à l'ancienne géométrie.}
+\end{table}
+
+% ============================================================================
+% SECTION 3 : COMPARAISON AVANT/APRÈS
+% ============================================================================
+\section{Comparaison avant/après}
+
+\subsection{Schéma comparatif}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.5]
+        
+        % ═══════════════════════════════════════════════════════════════
+        % ANCIENNE GÉOMÉTRIE (HAUT)
+        % ═══════════════════════════════════════════════════════════════
+        \node at (-3, 5) {\textbf{AVANT (5 mm)}};
+        
+        % Ligne de base
+        \draw[thick] (0,5) -- (22,5);
+        
+        % Source
+        \fill[sourcecolor] (2,5) circle (0.25);
+        \node[above] at (2,5.4) {\tiny Source};
+        
+        % Upstream
+        \fill[upstreamcolor!50] (3.35,4) rectangle (3.55,6);
+        
+        % Ancienne plaque
+        \fill[oldcolor] (3.75,4) rectangle (4.25,6);
+        \draw[thick] (3.75,4) rectangle (4.25,6);
+        \node[above] at (4,6.2) {\tiny 5mm};
+        
+        % Downstream ancien
+        \fill[downstreamcolor!50] (4.55,4) rectangle (4.75,6);
+        
+        % Kerma ancien
+        \fill[kermacolor!50] (20,5) circle (0.3);
+        \node[above] at (20,5.5) {\tiny z=20};
+        
+        % Graduations
+        \foreach \x in {0,2,4,6,8,10,12,14,16,18,20} {
+            \draw (\x,4.8) -- (\x,5.2);
+        }
+        
+        % ═══════════════════════════════════════════════════════════════
+        % NOUVELLE GÉOMÉTRIE (BAS)
+        % ═══════════════════════════════════════════════════════════════
+        \node at (-3, 0) {\textbf{APRÈS (2 cm)}};
+        
+        % Ligne de base
+        \draw[thick] (0,0) -- (24,0);
+        
+        % Source
+        \fill[sourcecolor] (2,0) circle (0.25);
+        \node[below] at (2,-0.4) {\tiny Source};
+        
+        % Upstream (inchangé)
+        \fill[upstreamcolor!50] (3.35,-1) rectangle (3.55,1);
+        
+        % Nouvelle plaque (2 cm)
+        \fill[plaquecolor!70] (3.75,-1) rectangle (5.75,1);
+        \draw[very thick, red] (3.75,-1) rectangle (5.75,1);
+        \node[below] at (4.75,-1.3) {\tiny \textbf{2 cm}};
+        
+        % Downstream nouveau
+        \fill[downstreamcolor!50] (6.05,-1) rectangle (6.25,1);
+        
+        % Kerma nouveau
+        \fill[kermacolor!70] (21.5,0) circle (0.3);
+        \node[below] at (21.5,-0.5) {\tiny z=21.5};
+        
+        % Graduations
+        \foreach \x in {0,2,4,6,8,10,12,14,16,18,20,22} {
+            \draw (\x,-0.2) -- (\x,0.2);
+        }
+        
+        % ═══════════════════════════════════════════════════════════════
+        % FLÈCHES DE COMPARAISON
+        % ═══════════════════════════════════════════════════════════════
+        
+        % Face avant (conservée)
+        \draw[blue, thick, ->] (3.75,3.5) -- (3.75,1.5);
+        \node[blue, right] at (3.9,2.5) {\tiny identique};
+        
+        % Face arrière (déplacée)
+        \draw[red, thick, ->] (4.25,3.5) -- (5.75,1.5);
+        \node[red, right] at (5,2.5) {\tiny +1.5 cm};
+        
+        % Kerma (déplacé)
+        \draw[red, thick, ->] (20,4.5) -- (21.5,0.5);
+        \node[red, right] at (21,2.5) {\tiny +1.5 cm};
+        
+    \end{tikzpicture}
+    \caption{Comparaison schématique avant/après. Les flèches rouges montrent les déplacements.}
+    \label{fig:comparison}
+\end{figure}
+
+\subsection{Tableau comparatif détaillé}
+
+\begin{table}[H]
+    \centering
+    \caption{Comparaison des positions (en cm).}
+    \begin{tabular}{@{}l*{4}{c}@{}}
+        \toprule
+        \textbf{Élément} & \textbf{Avant} & \textbf{Après} & \textbf{$\Delta$} & \textbf{Statut} \\
+        \midrule
+        Source & 2.00 & 2.00 & 0 & Inchangé \\
+        \midrule
+        Face avant plaque & 3.75 & 3.75 & 0 & \textcolor{blue}{\textbf{Conservé}} \\
+        Centre plaque & 4.00 & \textbf{4.75} & +0.75 & Déplacé \\
+        Face arrière plaque & 4.25 & \textbf{5.75} & +1.50 & Déplacé \\
+        \rowcolor{red!10}
+        Épaisseur plaque & 0.50 & \textbf{2.00} & +1.50 & $\times$\textbf{4} \\
+        \midrule
+        Upstream detector & 3.45 & 3.45 & 0 & \textcolor{blue}{\textbf{Conservé}} \\
+        Downstream detector & 4.55 & \textbf{6.05} & +1.50 & Déplacé \\
+        Gap upstream-plaque & 0.30 & 0.30 & 0 & \textcolor{blue}{\textbf{Conservé}} \\
+        Gap plaque-downstream & 0.30 & 0.30 & 0 & \textcolor{blue}{\textbf{Conservé}} \\
+        \midrule
+        Détecteur Kerma & 20.00 & \textbf{21.50} & +1.50 & Déplacé \\
+        Distance source$\to$avant & 1.75 & 1.75 & 0 & \textcolor{blue}{\textbf{Conservé}} \\
+        Distance arrière$\to$Kerma & 15.75 & 15.75 & 0 & \textcolor{blue}{\textbf{Conservé}} \\
+        Distance source$\to$Kerma & 18.00 & \textbf{19.50} & +1.50 & Augmentée \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% ============================================================================
+% SECTION 4 : PLAQUE W/PETG
+% ============================================================================
+\section{Plaque composite W/PETG -- Nouvelle épaisseur}
+
+\subsection{Vue 3D de la nouvelle plaque}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=1.0]
+        % Vue 3D de la plaque
+        \tdplotsetmaincoords{70}{120}
+        \begin{scope}[tdplot_main_coords]
+            % Faces de la boîte (2 cm d'épaisseur = 1 unité en Z)
+            \fill[plaquecolor!80] (0,0,0) -- (5,0,0) -- (5,5,0) -- (0,5,0) -- cycle;
+            \fill[plaquecolor!60] (5,0,0) -- (5,0,1) -- (5,5,1) -- (5,5,0) -- cycle;
+            \fill[plaquecolor!40] (0,5,0) -- (5,5,0) -- (5,5,1) -- (0,5,1) -- cycle;
+            
+            % Arêtes
+            \draw[thick] (0,0,0) -- (5,0,0) -- (5,5,0) -- (0,5,0) -- cycle;
+            \draw[thick] (5,0,0) -- (5,0,1) -- (5,5,1) -- (5,5,0);
+            \draw[thick] (0,5,0) -- (0,5,1) -- (5,5,1);
+            \draw[thick] (0,0,1) -- (5,0,1);
+            \draw[thick] (0,0,1) -- (0,5,1);
+            \draw[thick] (0,0,0) -- (0,0,1);
+            
+            % Cotations
+            \draw[|<->|, thick] (0,-0.8,0) -- (5,-0.8,0) node[midway, below] {10 cm};
+            \draw[|<->|, thick] (5.8,0,0) -- (5.8,5,0) node[midway, right] {10 cm};
+            \draw[|<->|, thick, red] (5.8,5,0) -- (5.8,5,1) node[midway, right] {\textbf{2 cm}};
+            
+            % Axes
+            \draw[-{Stealth}, thick] (-1,2.5,0.5) -- (7,2.5,0.5) node[right] {$z$};
+        \end{scope}
+        
+        % Annotations
+        \node at (3,-3) {\textbf{Dimensions : } $10 \times 10 \times \textcolor{red}{\textbf{2}}$ cm$^3$};
+        \node at (3,-3.7) {\textbf{Matériau : } W/PETG 75\%/25\% ($\rho = 4.24$ g/cm$^3$)};
+        \node at (3,-4.4) {\textbf{Volume : } 200 cm$^3$ (était 50 cm$^3$)};
+        \node at (3,-5.1) {\textbf{Masse : } $\sim$848 g (était $\sim$212 g)};
+    \end{tikzpicture}
+    \caption{Vue 3D de la nouvelle plaque W/PETG (épaisseur 2 cm).}
+    \label{fig:plaque_3d_new}
+\end{figure}
+
+\subsection{Paramètres de la plaque}
+
+\begin{table}[H]
+    \centering
+    \caption{Caractéristiques géométriques de la plaque.}
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        \textbf{Paramètre} & \textbf{Ancienne} & \textbf{Nouvelle} \\
+        \midrule
+        Dimensions (X $\times$ Y $\times$ Z) & $10 \times 10 \times 0.5$ cm$^3$ & $10 \times 10 \times \textbf{2}$ cm$^3$ \\
+        Volume & 50 cm$^3$ & \textbf{200 cm$^3$} \\
+        Masse & $\sim$212 g & $\sim$\textbf{848 g} \\
+        Position du centre & $(0, 0, 4)$ cm & $(0, 0, \textbf{4.75})$ cm \\
+        Face avant (Z min) & $z = 3.75$ cm & $z = 3.75$ cm \\
+        Face arrière (Z max) & $z = 4.25$ cm & $z = \textbf{5.75}$ cm \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Impact sur l'atténuation attendue}
+
+L'augmentation de l'épaisseur de 5 mm à 2 cm ($\times$4) devrait augmenter significativement l'atténuation :
+
+\begin{equation}
+    T_{nouvelle} = e^{-\mu \cdot x_{new}} = e^{-4 \cdot \mu \cdot x_{old}} = \left(T_{ancienne}\right)^4
+\end{equation}
+
+\begin{table}[H]
+    \centering
+    \caption{Transmission estimée pour les principales raies gamma.}
+    \begin{tabular}{@{}cccc@{}}
+        \toprule
+        \textbf{Énergie (keV)} & \textbf{T (5 mm)} & \textbf{T (2 cm)} & \textbf{Réduction} \\
+        \midrule
+        40 & $<$0.01\% & $\approx 0$ & Total \\
+        122 & $\sim$5\% & $\approx 0$ & Total \\
+        344 & $\sim$45\% & $\sim$4\% & $\times$10 \\
+        779 & $\sim$80\% & $\sim$41\% & $\times$2 \\
+        1408 & $\sim$92\% & $\sim$72\% & $\times$1.3 \\
+        \bottomrule
+    \end{tabular}
+    
+    \vspace{5pt}
+    {\footnotesize Estimations basées sur l'approximation $T_{new} \approx T_{old}^4$.}
+\end{table}
+
+% ============================================================================
+% SECTION 5 : CÔNE D'ÉMISSION ET COUVERTURE
+% ============================================================================
+\section{Cône d'émission et couverture}
+
+\subsection{Couverture de la plaque}
+
+La plaque couvre toujours tout le cône d'émission car la face avant reste à la même position :
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.7]
+        % Plaque (vue de face)
+        \fill[plaquecolor!50] (-5,-5) rectangle (5,5);
+        \draw[thick, plaquecolor!50!black] (-5,-5) rectangle (5,5);
+        
+        % Cône projeté à z=3.75 (face avant)
+        \draw[thick, conecolor!70!black, fill=conecolor!30] (0,0) circle (3.03);
+        
+        % Cône projeté à z=5.75 (face arrière)
+        \draw[thick, orange, dashed] (0,0) circle (6.49);
+        
+        % Source projetée
+        \fill[sourcecolor] (0,0) circle (0.15);
+        
+        % Annotations
+        \node at (0,-7) {\textbf{Vue de la plaque depuis la source}};
+        
+        % Cotations
+        \draw[|<->|, thick] (-5,-5.8) -- (5,-5.8) node[midway, below] {10 cm};
+        \draw[|<->|, thick, blue] (0,0) -- (3.03,0) node[midway, above] {\footnotesize $r_{avant} = 3.03$ cm};
+        
+        % Légende
+        \node[right, align=left] at (6,3) {\textcolor{conecolor!70!black}{Cône à la face avant}\\$(z = 3.75$ cm$)$};
+        \node[right, align=left] at (6,0) {\textcolor{orange}{Cône à la face arrière}\\$(z = 5.75$ cm$)$};
+        \node[right, align=left] at (6,-3) {Rayon arrière :\\$r = 3.75 \times \tan(60°)$\\$r = 6.49$ cm};
+    \end{tikzpicture}
+    \caption{Projection du cône sur la plaque. Le cercle plein montre l'entrée, le cercle pointillé la sortie.}
+    \label{fig:plaque_coverage}
+\end{figure}
+
+\textbf{Note :} À la face arrière ($z = 5.75$ cm), le cône dépasse légèrement la plaque (rayon 6.49 cm vs 5 cm de demi-côté), mais la majorité du faisceau reste dans la plaque.
+
+\subsection{Couverture du détecteur Kerma}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.08]
+        % Cône à z=21.5 cm
+        \draw[conecolor!50, fill=conecolor!20] (0,0) circle (33.78);
+        \draw[thick, conecolor!70!black] (0,0) circle (33.78);
+        
+        % Détecteur Kerma (agrandi pour visibilité)
+        \fill[kermacolor!70] (0,0) circle (1.5);
+        \draw[thick, kermacolor!50!black] (0,0) circle (1.5);
+        
+        % Annotations
+        \draw[|<->|, thick] (0,0) -- (33.78,0) node[midway, above] {$r = 33.78$ cm};
+        \draw[|<->|, thick, red] (0,-5) -- (1.5,-5) node[midway, below] {\tiny $r = 0.5$ cm};
+        
+        \node at (0,-45) {\textbf{Couverture à $z = 21.5$ cm}};
+        \node at (0,-50) {Fraction interceptée : $(0.5/33.78)^2 = 0.022\%$};
+    \end{tikzpicture}
+    \caption{Le détecteur Kerma (cyan) intercepte une très petite fraction du cône.}
+\end{figure}
+
+% ============================================================================
+% SECTION 6 : PLANS DE COMPTAGE
+% ============================================================================
+\section{Plans de comptage}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.7]
+        % Zone de la plaque
+        \fill[plaquecolor!30] (3.75,-4) rectangle (5.75,4);
+        
+        % Upstream (inchangé)
+        \fill[upstreamcolor!50] (3.25,-4) rectangle (3.45,4);
+        \draw[upstreamcolor!80!black, thick] (3.25,-4) rectangle (3.45,4);
+        
+        % Plaque
+        \fill[plaquecolor!70] (3.75,-4) rectangle (5.75,4);
+        \draw[plaquecolor!60!black, very thick] (3.75,-4) rectangle (5.75,4);
+        
+        % Downstream (déplacé)
+        \fill[downstreamcolor!50] (6.05,-4) rectangle (6.25,4);
+        \draw[downstreamcolor!80!black, thick] (6.05,-4) rectangle (6.25,4);
+        
+        % Cotations verticales
+        \draw[|<->|] (3.25,4.5) -- (3.45,4.5) node[midway, above] {\footnotesize 2 mm};
+        \draw[|<->|, red] (3.75,4.5) -- (5.75,4.5) node[midway, above] {\footnotesize \textbf{2 cm}};
+        \draw[|<->|] (6.05,4.5) -- (6.25,4.5) node[midway, above] {\footnotesize 2 mm};
+        
+        % Gaps (conservés)
+        \draw[<->, blue] (3.45,-4.8) -- (3.75,-4.8) node[midway, below] {\tiny 3 mm};
+        \draw[<->, blue] (5.75,-4.8) -- (6.05,-4.8) node[midway, below] {\tiny 3 mm};
+        
+        % Labels
+        \node[upstreamcolor!80!black, rotate=90] at (2.7,0) {\textbf{Upstream}};
+        \node[plaquecolor!60!black] at (4.75,0) {\textbf{W/PETG}};
+        \node[downstreamcolor!80!black, rotate=90] at (6.8,0) {\textbf{Downstream}};
+        
+        % Positions Z
+        \node[below] at (3.35,-5.5) {$z = 3.45$};
+        \node[below] at (4.75,-5.5) {$z = 4.75$};
+        \node[below] at (6.15,-5.5) {$z = 6.05$};
+        
+        % Axe
+        \draw[-{Stealth}, thick] (2,0) -- (8,0) node[right] {$z$ (cm)};
+        
+        % Gammas
+        \draw[-{Stealth}, thick, green!60!black] (1,1) -- (3.2,1);
+        \draw[-{Stealth}, thick, green!60!black] (1,0) -- (3.2,0);
+        \draw[-{Stealth}, thick, green!60!black] (1,-1) -- (3.2,-1);
+        \node[green!60!black] at (0.5,0) {$\gamma$};
+        
+        % Moins de gammas sortants (atténuation plus forte)
+        \draw[-{Stealth}, thick, red!60!black] (6.3,0) -- (8,0);
+        \node[red!60!black] at (8.5,0) {$\gamma$};
+        
+        % Annotation atténuation
+        \node[red, align=center] at (4.75,2.5) {\footnotesize Atténuation\\[-2pt]\footnotesize $\times$4 plus forte};
+    \end{tikzpicture}
+    \caption{Disposition des plans de comptage -- Les gaps de 3 mm sont conservés.}
+    \label{fig:plans_comptage_new}
+\end{figure}
+
+% ============================================================================
+% SECTION 7 : DISTANCES CARACTÉRISTIQUES
+% ============================================================================
+\section{Distances caractéristiques}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.45]
+        % Ligne principale
+        \draw[very thick] (0,0) -- (22,0);
+        
+        % Points et labels
+        \fill[sourcecolor] (2,0) circle (0.2);
+        \node[above] at (2,0.5) {\footnotesize Source};
+        
+        \fill[upstreamcolor] (3.45,0) circle (0.15);
+        \node[below] at (3.45,-0.5) {\footnotesize Up};
+        
+        \draw[plaquecolor!70, very thick] (3.75,-0.3) -- (3.75,0.3);
+        \node[above] at (3.75,0.5) {\footnotesize Avant};
+        
+        \fill[plaquecolor!70] (4.75,0) circle (0.15);
+        \node[above] at (4.75,0.5) {\footnotesize Centre};
+        
+        \draw[plaquecolor!70, very thick] (5.75,-0.3) -- (5.75,0.3);
+        \node[above] at (5.75,0.5) {\footnotesize Arrière};
+        
+        \fill[downstreamcolor] (6.05,0) circle (0.15);
+        \node[below] at (6.05,-0.5) {\footnotesize Down};
+        
+        \fill[kermacolor] (21.5,0) circle (0.2);
+        \node[above] at (21.5,0.5) {\footnotesize Kerma};
+        
+        % Graduations
+        \foreach \x in {0,2,4,6,8,10,12,14,16,18,20,22} {
+            \draw (\x,0.15) -- (\x,-0.15);
+            \node[below] at (\x,-0.3) {\tiny \x};
+        }
+        
+        % Distances conservées (bleu)
+        \draw[|<->|, thick, blue] (2,-1.5) -- (3.75,-1.5) node[midway, below] {\footnotesize 1.75 cm};
+        \draw[|<->|, thick, blue] (5.75,-2.5) -- (21.5,-2.5) node[midway, below] {\footnotesize 15.75 cm};
+        
+        % Épaisseur (rouge)
+        \draw[|<->|, thick, red] (3.75,-3.5) -- (5.75,-3.5) node[midway, below] {\footnotesize \textbf{2 cm}};
+        
+        % Distance totale
+        \draw[|<->|, thick, purple] (2,1.5) -- (21.5,1.5) node[midway, above] {\footnotesize 19.5 cm};
+        
+        % Axe
+        \node[right] at (23,0) {$z$ (cm)};
+        
+        % Légende
+        \node[blue, right] at (0,-4.5) {\footnotesize Bleu = distances conservées};
+        \node[red, right] at (10,-4.5) {\footnotesize Rouge = nouvelle épaisseur};
+    \end{tikzpicture}
+    \caption{Distances caractéristiques le long de l'axe Z.}
+    \label{fig:distances_new}
+\end{figure}
+
+% ============================================================================
+% SECTION 8 : VUE 3D
+% ============================================================================
+\section{Vue 3D isométrique}
+
+\begin{figure}[H]
+    \centering
+    \tdplotsetmaincoords{70}{120}
+    \begin{tikzpicture}[scale=0.32, tdplot_main_coords]
+        % ─────────────────────────────────────────────────────────────
+        % AXES
+        % ─────────────────────────────────────────────────────────────
+        \draw[-{Stealth}, thick] (0,0,0) -- (26,0,0) node[anchor=north east]{$Z$};
+        \draw[-{Stealth}, thick] (0,0,0) -- (0,12,0) node[anchor=north west]{$Y$};
+        \draw[-{Stealth}, thick] (0,0,0) -- (0,0,12) node[anchor=south]{$X$};
+        
+        % ─────────────────────────────────────────────────────────────
+        % SOURCE
+        % ─────────────────────────────────────────────────────────────
+        \shade[ball color=sourcecolor] (2,0,0) circle (0.4);
+        \node[below] at (2,-1,0) {\footnotesize Source};
+        
+        % ─────────────────────────────────────────────────────────────
+        % CÔNE D'ÉMISSION (simplifié)
+        % ─────────────────────────────────────────────────────────────
+        \draw[conecolor!70!black, thick, dashed] (2,0,0) -- (22,11,11);
+        \draw[conecolor!70!black, thick, dashed] (2,0,0) -- (22,11,-11);
+        \draw[conecolor!70!black, thick, dashed] (2,0,0) -- (22,-11,11);
+        \draw[conecolor!70!black, thick, dashed] (2,0,0) -- (22,-11,-11);
+        
+        % ─────────────────────────────────────────────────────────────
+        % UPSTREAM DETECTOR
+        % ─────────────────────────────────────────────────────────────
+        \fill[upstreamcolor!50, opacity=0.7] (3.45,-6,-6) -- (3.45,6,-6) -- (3.45,6,6) -- (3.45,-6,6) -- cycle;
+        \draw[upstreamcolor!80!black] (3.45,-6,-6) -- (3.45,6,-6) -- (3.45,6,6) -- (3.45,-6,6) -- cycle;
+        
+        % ─────────────────────────────────────────────────────────────
+        % NOUVELLE PLAQUE W/PETG (2 cm d'épaisseur)
+        % ─────────────────────────────────────────────────────────────
+        % Face avant
+        \fill[plaquecolor!70, opacity=0.8] (3.75,-5,-5) -- (3.75,5,-5) -- (3.75,5,5) -- (3.75,-5,5) -- cycle;
+        % Face arrière
+        \fill[plaquecolor!50, opacity=0.8] (5.75,-5,-5) -- (5.75,5,-5) -- (5.75,5,5) -- (5.75,-5,5) -- cycle;
+        % Face du haut
+        \fill[plaquecolor!60, opacity=0.8] (3.75,5,-5) -- (5.75,5,-5) -- (5.75,5,5) -- (3.75,5,5) -- cycle;
+        % Face latérale
+        \fill[plaquecolor!40, opacity=0.8] (3.75,-5,5) -- (5.75,-5,5) -- (5.75,5,5) -- (3.75,5,5) -- cycle;
+        
+        \draw[plaquecolor!50!black, thick] (3.75,-5,-5) -- (3.75,5,-5) -- (3.75,5,5) -- (3.75,-5,5) -- cycle;
+        \draw[plaquecolor!50!black, thick] (5.75,-5,-5) -- (5.75,5,-5) -- (5.75,5,5) -- (5.75,-5,5) -- cycle;
+        \draw[plaquecolor!50!black, thick] (3.75,-5,-5) -- (5.75,-5,-5);
+        \draw[plaquecolor!50!black, thick] (3.75,5,-5) -- (5.75,5,-5);
+        \draw[plaquecolor!50!black, thick] (3.75,5,5) -- (5.75,5,5);
+        \draw[plaquecolor!50!black, thick] (3.75,-5,5) -- (5.75,-5,5);
+        
+        \node[above, red] at (4.75,6,0) {\footnotesize \textbf{W/PETG 2cm}};
+        
+        % ─────────────────────────────────────────────────────────────
+        % DOWNSTREAM DETECTOR (nouvelle position)
+        % ─────────────────────────────────────────────────────────────
+        \fill[downstreamcolor!50, opacity=0.7] (6.05,-6,-6) -- (6.05,6,-6) -- (6.05,6,6) -- (6.05,-6,6) -- cycle;
+        \draw[downstreamcolor!80!black] (6.05,-6,-6) -- (6.05,6,-6) -- (6.05,6,6) -- (6.05,-6,6) -- cycle;
+        
+        % ─────────────────────────────────────────────────────────────
+        % DÉTECTEUR KERMA (nouvelle position)
+        % ─────────────────────────────────────────────────────────────
+        \shade[ball color=kermacolor!70] (21.5,0,0) circle (0.8);
+        \draw[kermacolor!50!black, thick] (21.5,0,0) circle (0.8);
+        \node[above] at (21.5,2,0) {\footnotesize Kerma (z=21.5)};
+        
+        % ─────────────────────────────────────────────────────────────
+        % LÉGENDE
+        % ─────────────────────────────────────────────────────────────
+        \node at (12,-9,0) {\footnotesize Vue 3D isométrique -- Nouvelle géométrie (plaque 2 cm)};
+        
+    \end{tikzpicture}
+    \caption{Vue 3D isométrique de la nouvelle géométrie.}
+    \label{fig:vue_3d_new}
+\end{figure}
+
+% ============================================================================
+% SECTION 9 : RÉSUMÉ
+% ============================================================================
+\section{Résumé de la nouvelle géométrie}
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!50, title=\textbf{Paramètres clés -- Nouvelle configuration}]
+\begin{tabular}{@{}ll@{}}
+    \textbf{Source :} & Eu-152, position $(0, 0, 2)$ cm, cône 60° \\
+    \textbf{Plaque :} & W/PETG 75\%/25\%, $10 \times 10 \times \textbf{2}$ cm$^3$, $z = 4.75$ cm \\
+    \textbf{Faces plaque :} & Avant $z = 3.75$ cm, Arrière $z = 5.75$ cm \\
+    \textbf{Densité mélange :} & $\rho_{mix} = 4.24$ g/cm$^3$ \\
+    \textbf{Masse plaque :} & $\sim$848 g (était 212 g) \\
+    \textbf{Upstream detector :} & $z = 3.45$ cm (inchangé) \\
+    \textbf{Downstream detector :} & $z = 6.05$ cm (était 4.55) \\
+    \textbf{Détecteur Kerma :} & Sphère air $r = 0.5$ cm, $z = 21.5$ cm (était 20) \\
+    \textbf{Distance source-kerma :} & 19.5 cm (était 18 cm) \\
+\end{tabular}
+\end{tcolorbox}
+
+\vspace{0.5cm}
+
+\begin{tcolorbox}[colback=green!5, colframe=green!50!black, title=\textbf{Contraintes respectées}]
+\begin{itemize}
+    \item[\checkmark] Distance source $\to$ face avant : \textbf{1.75 cm} (conservée)
+    \item[\checkmark] Distance face arrière $\to$ Kerma : \textbf{15.75 cm} (conservée)
+    \item[\checkmark] Gap upstream $\to$ plaque : \textbf{3 mm} (conservé)
+    \item[\checkmark] Gap plaque $\to$ downstream : \textbf{3 mm} (conservé)
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{0.5cm}
+
+\begin{tcolorbox}[colback=orange!5, colframe=orange!50!black, title=\textbf{Impact attendu}]
+Avec une épaisseur $\times$4, on attend :
+\begin{itemize}
+    \item Atténuation \textbf{beaucoup plus forte} (absorption quasi-totale sous 300 keV)
+    \item Transmission réduite de $\sim$40\% à $\sim$10-15\%
+    \item Réduction du kerma de $\sim$50\% par rapport à la configuration 5 mm
+    \item Spectre transmis dominé par les hautes énergies ($>$700 keV)
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}

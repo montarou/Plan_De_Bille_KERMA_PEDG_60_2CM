@@ -21,8 +21,11 @@ DetectorConstruction::DetectorConstruction()
     fDetecteurRP_log(nullptr),
     fPlaqueX(10.0*cm),      // Largeur en X : 10 cm
     fPlaqueY(10.0*cm),      // Largeur en Y : 10 cm
-    fPlaqueZ(5.0*mm),       // Épaisseur en Z : 5 mm
-    fPlaquePosZ(4.0*cm),    // Centre à z = 4 cm (même que GDML)
+    // ═══════════════════════════════════════════════════════════════════
+    // MODIFICATION : Épaisseur passée de 5 mm à 2 cm
+    // ═══════════════════════════════════════════════════════════════════
+    fPlaqueZ(2.0*cm),       // Épaisseur en Z : 2 cm (était 5 mm)
+    fPlaquePosZ(4.75*cm),   // Centre à z = 4.75 cm
     fPETG(nullptr),
     fTungsten(nullptr),
     fW_PETG(nullptr)
@@ -132,10 +135,12 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
     logicEnveloppe->SetVisAttributes(enveloppeVis);
 
     // ═══════════════════════════════════════════════════════════════════
-    // PLAQUE DE PEDG (remplace le volume GDML)
+    // PLAQUE DE W/PETG (MODIFIÉE)
     // ═══════════════════════════════════════════════════════════════════
-    // Dimensions : 10 cm × 10 cm × 5 mm
-    // Centre : z = 4 cm (même position que le centre du volume GDML)
+    // Dimensions : 10 cm × 10 cm × 2 cm (était 5 mm)
+    // Centre : z = 4.75 cm (était 4 cm)
+    // Face avant : z = 3.75 cm (INCHANGÉE - contrainte utilisateur)
+    // Face arrière : z = 5.75 cm (était 4.25 cm)
     // ═══════════════════════════════════════════════════════════════════
 
     G4Box* solidPlaque = new G4Box("PlaqueAir",
@@ -147,19 +152,19 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
                                                        fW_PETG,
                                                        "PlaqueAirLog");
 
-    // Position de la plaque : centre à z = 4 cm
+     // Position de la plaque : centre à z = 4.75 cm
     G4ThreeVector plaque_position = G4ThreeVector(0, 0, fPlaquePosZ);
 
     new G4PVPlacement(nullptr,
                       plaque_position,
                       logicPlaque,
-                      "PlaqueAir",
+                      "PlaqueWPETG",
                       logicEnveloppe,
                       false,
                       0,
                       true);
 
-    // Attributs visuels pour la plaque (vert transparent pour l'air)
+    // Attributs visuels pour la plaque (vert pour W/PETG)
     G4VisAttributes* plaqueVis = new G4VisAttributes(G4Colour(0.0, 1.0, 0.0, 0.3));
     plaqueVis->SetForceSolid(true);
     logicPlaque->SetVisAttributes(plaqueVis);
@@ -233,12 +238,13 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
                      false);
     
     // =============================================================================
-    // DÉTECTEUR KERMA (sphère d'air à z = 20 cm)
+    // DÉTECTEUR KERMA (MODIFIÉ)
     // =============================================================================
-    // Petit volume d'air pour mesurer le kerma
-    // Position : sur l'axe z, à 20 cm de la source
+    // Position recalculée pour conserver la distance face_arrière → kerma = 15.75 cm
+    // Nouvelle position : z = 5.75 + 15.75 = 21.5 cm (était 20 cm)
 
-    G4double kerma_position_z = 20.0*cm;
+    G4double distance_back_to_kerma = 15.75*cm;  // Distance conservée
+    G4double kerma_position_z = plaque_back_z + distance_back_to_kerma;  // = 21.5 cm
 
     // Petit volume d'air (sphère de 1 cm de rayon pour avoir une bonne statistique)
     G4double kerma_radius = 0.5*cm;

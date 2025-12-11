@@ -1,0 +1,417 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{multirow}
+\usepackage{colortbl}
+
+\usetikzlibrary{patterns, arrows.meta, calc, positioning, shapes.geometric}
+
+\geometry{margin=2.5cm}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Simulation Geant4 -- Eu-152}
+\lhead{Analyse des résultats}
+\cfoot{\thepage}
+
+% Couleurs
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{warningorange}{RGB}{255,193,7}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{infoblue}{RGB}{23,162,184}
+
+\sisetup{locale = FR, per-mode = symbol, separate-uncertainty = true}
+
+\title{%
+    \vspace{-1cm}
+    \textbf{Analyse des Résultats de Simulation} \\[0.5em]
+    \large Débit de Kerma dans l'Air -- Source $^{152}$Eu \\[0.3em]
+    \normalsize 250 millions d'événements (statistique $\times 25$)
+}
+\author{Simulation Geant4 11.03-patch-01 [MT]}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Ce rapport présente l'analyse des résultats d'une simulation Monte Carlo Geant4 visant à déterminer le débit de Kerma dans l'air à \SI{21.5}{cm} d'une source d'Europium-152. La simulation a traité \textbf{250 millions d'événements}, générant près de 481 millions de photons gamma. Trois méthodes de calcul du Kerma sont comparées : dépôt d'énergie direct, forçage d'interaction, et fluence pondérée par les coefficients d'absorption massique.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%==============================================================================
+\section{Paramètres de la simulation}
+%==============================================================================
+
+\subsection{Configuration générale}
+
+\begin{tcolorbox}[colback=blue!5,colframe=blue!50!black,title=Environnement de simulation]
+\begin{tabular}{ll}
+\textbf{Code} & Geant4 version 11.03-patch-01 [MT] \\
+\textbf{Liste de physique} & FTFP\_BERT \\
+\textbf{Physique EM} & Livermore (optimisée basse énergie) \\
+\textbf{Nombre d'événements} & 250\,000\,000 (250 millions) \\
+\textbf{Fichier de sortie} & \texttt{billes\_output.root} \\
+\end{tabular}
+\end{tcolorbox}
+
+\subsection{Cuts de production}
+
+\begin{table}[h]
+\centering
+\caption{Cuts de production des particules secondaires}
+\begin{tabular}{lc}
+\toprule
+\textbf{Particule} & \textbf{Cut} \\
+\midrule
+Gamma ($\gamma$) & \SI{0.1}{mm} \\
+Électron ($e^-$) & \SI{0.1}{mm} \\
+Positron ($e^+$) & \SI{0.1}{mm} \\
+Proton ($p$) & \SI{0.1}{mm} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Processus physiques EM activés}
+
+La liste de physique Livermore inclut :
+\begin{itemize}
+    \item Effet photoélectrique avec couches atomiques
+    \item Diffusion Compton avec fonction de diffusion
+    \item Diffusion Rayleigh
+    \item Production de paires
+    \item Bremsstrahlung
+    \item Ionisation
+\end{itemize}
+
+%==============================================================================
+\section{Source radioactive : Europium-152}
+%==============================================================================
+
+\subsection{Spectre gamma}
+
+Le spectre d'émission gamma de l'$^{152}$Eu comprend 12 raies principales :
+
+\begin{table}[h]
+\centering
+\caption{Raies gamma de l'Europium-152 utilisées dans la simulation}
+\label{tab:spectre}
+\begin{tabular}{ccc}
+\toprule
+\textbf{Énergie (keV)} & \textbf{Intensité (\%)} & \textbf{Probabilité} \\
+\midrule
+40.12 & 37.7 & 0.3770 \\
+39.52 & 20.8 & 0.2080 \\
+121.78 & 28.5 & 0.2850 \\
+244.70 & 7.6 & 0.0760 \\
+344.28 & 26.5 & 0.2650 \\
+411.12 & 2.2 & 0.0220 \\
+443.96 & 2.8 & 0.0280 \\
+778.90 & 12.9 & 0.1290 \\
+867.38 & 4.2 & 0.0420 \\
+964.08 & 14.6 & 0.1460 \\
+1112.07 & 13.6 & 0.1360 \\
+1408.01 & 21.0 & 0.2100 \\
+\midrule
+\textbf{Total} & \textbf{192.4} & $\langle N_\gamma \rangle = 1.924$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Méthode de génération}
+
+Pour chaque désintégration (événement), un tirage indépendant est effectué pour chaque raie avec sa probabilité propre. Cette méthode permet de générer 0, 1, 2, ... gammas par événement, reproduisant fidèlement la physique de décroissance de l'$^{152}$Eu.
+
+%==============================================================================
+\section{Géométrie}
+%==============================================================================
+
+\subsection{Configuration géométrique}
+
+\begin{table}[h]
+\centering
+\caption{Éléments géométriques de la simulation}
+\begin{tabular}{llc}
+\toprule
+\textbf{Élément} & \textbf{Description} & \textbf{Position $z$} \\
+\midrule
+Source $^{152}$Eu & Ponctuelle & \SI{0}{cm} \\
+Plan Upstream & Comptage & \SI{3.45}{cm} \\
+Plaque W/PETG & 75\%W / 25\%PETG & -- \\
+Plan Downstream & Comptage & \SI{6.05}{cm} \\
+Détecteur Kerma & Sphère d'air & \SI{21.5}{cm} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Détecteur Kerma}
+
+\begin{tcolorbox}[colback=cyan!5,colframe=cyan!50!black,title=Caractéristiques du détecteur Kerma]
+\begin{tabular}{ll}
+\textbf{Géométrie} & Sphère \\
+\textbf{Matériau} & Air \\
+\textbf{Position} & $z = \SI{21.5}{cm}$ \\
+\textbf{Rayon} & $r = \SI{0.5}{cm}$ \\
+\textbf{Volume} & $V = \SI{0.5236}{cm^3}$ \\
+\textbf{Densité de l'air} & $\rho = \SI{1.205}{mg/cm^3}$ \\
+\textbf{Masse} & $m = \SI{0.631}{mg}$ \\
+\end{tabular}
+\end{tcolorbox}
+
+\subsection{Matériau de la plaque}
+
+\begin{table}[h]
+\centering
+\caption{Propriétés du matériau composite W/PETG}
+\begin{tabular}{lc}
+\toprule
+\textbf{Propriété} & \textbf{Valeur} \\
+\midrule
+Composition & 75\% W / 25\% PETG \\
+Densité du tungstène & \SI{19.3}{g/cm^3} \\
+Densité du PETG & \SI{1.27}{g/cm^3} \\
+Densité du mélange & \SI{4.24}{g/cm^3} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{Résultats de la simulation}
+%==============================================================================
+
+\subsection{Statistiques de génération des gammas}
+
+\begin{tcolorbox}[colback=green!5,colframe=successgreen,title=Validation de la génération]
+\begin{tabular}{lrl}
+\textbf{Événements traités} & 250\,000\,000 & \\
+\textbf{Gammas générés} & 480\,980\,956 & \\
+\textbf{Moyenne gammas/événement} & 1.92392 & (théorique : 1.924) \\
+\textbf{Événements sans gamma} & 27\,700\,943 & (11.08\%) \\
+\textbf{$P(N=0)$ théorique} & $\sim$11.7\% & \\
+\end{tabular}
+\end{tcolorbox}
+
+La statistique de génération est en excellent accord avec les valeurs théoriques attendues.
+
+\subsection{Statistiques de transmission}
+
+\begin{table}[h]
+\centering
+\caption{Bilan de transmission des photons à travers la plaque}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Catégorie} & \textbf{Nombre} & \textbf{Pourcentage} \\
+\midrule
+Gammas transmis & 88\,325\,755 & 18.36\% \\
+Gammas absorbés & 363\,094\,549 & 75.49\% \\
+Autres (diffusés, etc.) & 29\,560\,652 & 6.15\% \\
+\midrule
+\textbf{Total} & \textbf{480\,980\,956} & \textbf{100\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=12cm,
+    height=6cm,
+    ylabel={Pourcentage (\%)},
+    symbolic x coords={Transmis, Absorbés, Autres},
+    xtick=data,
+    nodes near coords,
+    nodes near coords align={vertical},
+    ymin=0,
+    ymax=100,
+    bar width=1.5cm,
+    enlarge x limits=0.3,
+]
+\addplot[fill=successgreen!70] coordinates {(Transmis, 18.36)};
+\addplot[fill=dangerred!70] coordinates {(Absorbés, 75.49)};
+\addplot[fill=warningorange!70] coordinates {(Autres, 6.15)};
+\end{axis}
+\end{tikzpicture}
+\caption{Répartition des photons gamma après interaction avec la plaque W/PETG.}
+\label{fig:transmission}
+\end{figure}
+
+%==============================================================================
+\section{Calcul du Kerma}
+%==============================================================================
+
+\subsection{Méthode 1 : Dépôt d'énergie Monte Carlo direct}
+
+Cette méthode comptabilise l'énergie réellement déposée par les photons dans le détecteur d'air.
+
+\begin{tcolorbox}[colback=red!5,colframe=dangerred,title=Résultat Méthode 1 -- Dépôt direct]
+\begin{tabular}{ll}
+\textbf{Énergie totale déposée} & \SI{0}{keV} \\
+\textbf{Événements avec dépôt} & 0 \\
+\textbf{Débit de Kerma} & \SI{0}{nGy/h} \\
+\end{tabular}
+
+\vspace{0.3cm}
+\textbf{Conclusion} : Aucune interaction n'a eu lieu dans le petit volume d'air du détecteur, même avec 250 millions d'événements. Ce résultat est attendu car la probabilité d'interaction des photons gamma dans \SI{0.5}{cm^3} d'air est extrêmement faible.
+\end{tcolorbox}
+
+\subsection{Méthode 1bis : Forçage d'interaction}
+
+Cette méthode force artificiellement les interactions dans le détecteur pour améliorer la statistique, puis applique un facteur de correction (poids).
+
+\begin{tcolorbox}[colback=green!5,colframe=successgreen,title=Résultat Méthode 1bis -- Forçage d'interaction]
+\begin{tabular}{ll}
+\textbf{Gammas avec forçage} & 100\,946 \\
+\textbf{Énergie forcée totale} & \SI{2036.29}{keV} \\
+\textbf{Débit de Kerma} & $\SI{81.91 \pm 0.26}{nGy/h}$ \\
+\textbf{Incertitude relative} & 0.31\% \\
+\end{tabular}
+\end{tcolorbox}
+
+\subsection{Méthode 2 : Fluence $\times$ coefficients $\mu_{en}/\rho$}
+
+Cette méthode calcule le Kerma à partir de la fluence de photons traversant le détecteur, pondérée par les coefficients d'absorption d'énergie massique.
+
+\begin{equation}
+K = \sum_i \Phi_i \times E_i \times \left(\frac{\mu_{en}}{\rho}\right)_{E_i}
+\end{equation}
+
+\begin{tcolorbox}[colback=green!5,colframe=successgreen,title=Résultat Méthode 2 -- Fluence $\times$ $\mu_{en}/\rho$]
+\begin{tabular}{ll}
+\textbf{Gammas traversant le détecteur} & 100\,946 \\
+\textbf{$\sum(E \times \mu_{en}/\rho)$} & \SI{2.036}{keV.cm^2/g} \\
+\textbf{Kerma cumulé} & \SI{5.17e-7}{Gy} \\
+\textbf{Débit de Kerma} & $\SI{81.91 \pm 0.26}{nGy/h}$ \\
+\textbf{Incertitude relative} & 0.31\% \\
+\end{tabular}
+\end{tcolorbox}
+
+%==============================================================================
+\section{Synthèse et comparaison}
+%==============================================================================
+
+\subsection{Tableau comparatif des méthodes}
+
+\begin{table}[h]
+\centering
+\caption{Comparaison des trois méthodes de calcul du Kerma}
+\label{tab:comparaison}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Méthode} & \textbf{Débit de Kerma} & \textbf{Incertitude} & \textbf{Statut} \\
+ & (nGy/h) & (\%) & \\
+\midrule
+\rowcolor{dangerred!20} 1 -- Dépôt direct & 0 & -- & Échec \\
+\rowcolor{successgreen!20} 1bis -- Forçage & 81.91 & 0.31 & \checkmark \\
+\rowcolor{successgreen!20} 2 -- Fluence$\times\mu_{en}/\rho$ & 81.91 & 0.31 & \checkmark \\
+\midrule
+\textbf{Théorique} & \textbf{146} & -- & Référence \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Analyse de l'écart avec la valeur théorique}
+
+\begin{tcolorbox}[colback=orange!5,colframe=warningorange,title=Écart observé]
+\begin{center}
+\textbf{Valeur simulée} : \SI{81.91}{nGy/h} \\
+\textbf{Valeur théorique} : \SI{146}{nGy/h} \\[0.3cm]
+\textbf{Rapport} : $\dfrac{81.91}{146} = 0.561 \approx 56\%$
+\end{center}
+\end{tcolorbox}
+
+\subsubsection{Causes possibles de l'écart}
+
+\begin{enumerate}
+    \item \textbf{Atténuation par la plaque W/PETG} : La plaque composite absorbe une partie significative du rayonnement (75.5\% des gammas sont absorbés).
+    
+    \item \textbf{Géométrie} : La valeur théorique de \SI{146}{nGy/h} suppose généralement une source dans le vide sans atténuateur intermédiaire.
+    
+    \item \textbf{Distance} : Le détecteur est à \SI{21.5}{cm} de la source, ce qui peut différer de la distance utilisée pour le calcul théorique.
+    
+    \item \textbf{Angle solide} : Seuls les photons émis dans la direction du détecteur contribuent au Kerma.
+\end{enumerate}
+
+\subsection{Cohérence entre les méthodes}
+
+Les méthodes 1bis et 2 donnent des résultats identiques (\SI{81.91}{nGy/h}), ce qui valide la cohérence interne de la simulation. Les deux méthodes reposent sur le même échantillonnage de photons traversant le détecteur, mais utilisent des approches calculatoires différentes.
+
+%==============================================================================
+\section{Qualité statistique}
+%==============================================================================
+
+\subsection{Incertitude statistique}
+
+Avec 250 millions d'événements :
+\begin{itemize}
+    \item \textbf{Incertitude absolue} : $\pm \SI{0.26}{nGy/h}$
+    \item \textbf{Incertitude relative} : 0.31\%
+\end{itemize}
+
+Cette précision excellente (< 1\%) est obtenue grâce à la multiplication de la statistique par 25.
+
+\subsection{Évolution de l'incertitude}
+
+L'incertitude statistique décroît comme $1/\sqrt{N}$ :
+
+\begin{table}[h]
+\centering
+\caption{Évolution de l'incertitude en fonction du nombre d'événements}
+\begin{tabular}{rcc}
+\toprule
+\textbf{Événements} & \textbf{Facteur} & \textbf{Incertitude estimée} \\
+\midrule
+10\,000\,000 & $\times 1$ & $\sim$1.6\% \\
+50\,000\,000 & $\times 5$ & $\sim$0.7\% \\
+100\,000\,000 & $\times 10$ & $\sim$0.5\% \\
+250\,000\,000 & $\times 25$ & \textbf{0.31\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{Conclusion}
+%==============================================================================
+
+\begin{tcolorbox}[colback=blue!5,colframe=blue!50!black,title=Résumé des résultats]
+\textbf{Simulation réalisée} : 250 millions d'événements \\
+\textbf{Photons générés} : 481 millions \\
+\textbf{Gammas transmis} : 88.3 millions (18.4\%) \\[0.3cm]
+
+\textbf{Débit de Kerma mesuré} : $\boxed{\SI{81.91 \pm 0.26}{nGy/h}}$ \\[0.3cm]
+
+\textbf{Précision statistique} : 0.31\% \\
+\textbf{Rapport à la théorie} : 56\% (atténuation par la plaque W/PETG)
+\end{tcolorbox}
+
+\subsection{Recommandations}
+
+\begin{enumerate}
+    \item Pour comparer à la valeur théorique de \SI{146}{nGy/h}, il serait nécessaire de :
+    \begin{itemize}
+        \item Retirer la plaque W/PETG de la géométrie
+        \item Ou calculer la valeur théorique attendue en tenant compte de l'atténuation
+    \end{itemize}
+    
+    \item La méthode du dépôt direct (Méthode 1) nécessiterait une statistique encore plus importante ou un détecteur de plus grand volume pour obtenir un résultat non nul.
+    
+    \item Les méthodes 1bis et 2 sont parfaitement adaptées à ce type de géométrie avec un petit détecteur.
+\end{enumerate}
+
+\end{document}

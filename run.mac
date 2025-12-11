@@ -4,4 +4,4 @@
 /run/initialize
 
 # Lancer la simulation
-/run/beamOn 1000000
+/run/beamOn 250000000

@@ -12,7 +12,8 @@ RunAction::RunAction()
   fKermaTotalEnergy2(0.),
   fKermaMass(0.),
   fKermaRadius(0.5*cm),
-  fKermaPosition(20.0*cm),
+  // MODIFIÉ : z = 21.5 cm (était 20 cm) pour plaque épaisseur 2 cm
+  fKermaPosition(21.5*cm),
   fKermaEventCount(0),
   fKermaFluenceTotal(0.),
   fKermaFluenceCount(0),

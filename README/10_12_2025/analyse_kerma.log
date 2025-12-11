@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.12.8)  9 DEC 2025 13:53
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.12.8)  9 DEC 2025 16:45
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1448,28 +1448,28 @@ fd
 File: upsy.fd 2001/06/04 font definitions for U/psy.
 ))
 Package translations Info: No language package found. I am going to use `englis
-h' as default language. on input line 196.
+h' as default language. on input line 197.
  (analyse_kerma.aux)
 \openout1 = `analyse_kerma.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 196.
-LaTeX Font Info:    ... okay on input line 196.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 196.
-LaTeX Font Info:    ... okay on input line 196.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 196.
-LaTeX Font Info:    ... okay on input line 196.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 196.
-LaTeX Font Info:    ... okay on input line 196.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 196.
-LaTeX Font Info:    ... okay on input line 196.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 196.
-LaTeX Font Info:    ... okay on input line 196.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 196.
-LaTeX Font Info:    ... okay on input line 196.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 196.
-LaTeX Font Info:    ... okay on input line 196.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 196.
-LaTeX Font Info:    ... okay on input line 196.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 197.
+LaTeX Font Info:    ... okay on input line 197.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 197.
+LaTeX Font Info:    ... okay on input line 197.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 197.
+LaTeX Font Info:    ... okay on input line 197.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 197.
+LaTeX Font Info:    ... okay on input line 197.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 197.
+LaTeX Font Info:    ... okay on input line 197.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 197.
+LaTeX Font Info:    ... okay on input line 197.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 197.
+LaTeX Font Info:    ... okay on input line 197.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 197.
+LaTeX Font Info:    ... okay on input line 197.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 197.
+LaTeX Font Info:    ... okay on input line 197.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -1537,8 +1537,8 @@ File: translations-basic-dictionary-english.trsl (english translation file `tra
 nslations-basic-dictionary')
 )
 Package translations Info: loading dictionary `translations-basic-dictionary' f
-or `english'. on input line 196.
-Package hyperref Info: Link coloring OFF on input line 196.
+or `english'. on input line 197.
+Package hyperref Info: Link coloring OFF on input line 197.
  (analyse_kerma.out)
 (analyse_kerma.out)
 \@outlinefile=\write5
@@ -1561,19 +1561,19 @@ Package: inputenc 2024/02/08 v1.3d Input encoding file
 Package pgfplots Warning: running in backwards compatibility mode (unsuitable t
 ick labels; missing features). Consider writing \pgfplotsset{compat=1.18} into 
 your preamble.
- on input line 196.
+ on input line 197.
 
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: End \AtBeginDocument code.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 204
+LaTeX Font Info:    Trying to load font information for U+msa on input line 205
 .
 
 (C:\Users\Gérard Montarou\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\ums
 a.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 204
+LaTeX Font Info:    Trying to load font information for U+msb on input line 205
 .
 
 (C:\Users\Gérard Montarou\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\ums
@@ -1589,172 +1589,172 @@ analyse_kerma.toc)
  [2]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 218.
+(hyperref)                removing `\@ifnextchar' on input line 219.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 218.
+(hyperref)                removing `\@ifnextchar' on input line 219.
 
 [3]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 300.
+(hyperref)                removing `\@ifnextchar' on input line 301.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 300.
+(hyperref)                removing `\@ifnextchar' on input line 301.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 307.
+(hyperref)                removing `\@ifnextchar' on input line 308.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 307.
+(hyperref)                removing `\@ifnextchar' on input line 308.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 342.
+(hyperref)                removing `\@ifnextchar' on input line 343.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 342.
+(hyperref)                removing `\@ifnextchar' on input line 343.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 353.
+(hyperref)                removing `\@ifnextchar' on input line 354.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 353.
+(hyperref)                removing `\@ifnextchar' on input line 354.
 
 [4]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 389.
+(hyperref)                removing `\@ifnextchar' on input line 390.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 389.
+(hyperref)                removing `\@ifnextchar' on input line 390.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 396.
+(hyperref)                removing `\@ifnextchar' on input line 397.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 396.
+(hyperref)                removing `\@ifnextchar' on input line 397.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 402.
+(hyperref)                removing `\@ifnextchar' on input line 403.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 402.
+(hyperref)                removing `\@ifnextchar' on input line 403.
 
 [5]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 476.
+(hyperref)                removing `\@ifnextchar' on input line 477.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 476.
+(hyperref)                removing `\@ifnextchar' on input line 477.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 483.
+(hyperref)                removing `\@ifnextchar' on input line 484.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 483.
+(hyperref)                removing `\@ifnextchar' on input line 484.
 
 
-LaTeX Warning: Command \textdegree invalid in math mode on input line 531.
+LaTeX Warning: Command \textdegree invalid in math mode on input line 532.
 
 
-LaTeX Warning: Command \textdegree invalid in math mode on input line 531.
+LaTeX Warning: Command \textdegree invalid in math mode on input line 532.
 
 Missing character: There is no � in font cmr8!
 
-Overfull \hbox (6.39655pt too wide) in paragraph at lines 592--594
+Overfull \hbox (6.39655pt too wide) in paragraph at lines 593--595
  [][] 
  []
 
 
-LaTeX Warning: Command \textdegree invalid in math mode on input line 621.
+LaTeX Warning: Command \textdegree invalid in math mode on input line 622.
 
 
-LaTeX Warning: Command \textdegree invalid in math mode on input line 621.
+LaTeX Warning: Command \textdegree invalid in math mode on input line 622.
 
 Missing character: There is no � in font cmr10!
 
-LaTeX Warning: Command \textdegree invalid in math mode on input line 625.
+LaTeX Warning: Command \textdegree invalid in math mode on input line 626.
 
 
-LaTeX Warning: Command \textdegree invalid in math mode on input line 625.
+LaTeX Warning: Command \textdegree invalid in math mode on input line 626.
 
 Missing character: There is no � in font cmr10!
 [6]
 
-LaTeX Warning: Command \textdegree invalid in math mode on input line 641.
+LaTeX Warning: Command \textdegree invalid in math mode on input line 642.
 
 
-LaTeX Warning: Command \textdegree invalid in math mode on input line 641.
-
-Missing character: There is no � in font cmr8!
-
-LaTeX Warning: Command \textdegree invalid in math mode on input line 655.
-
-
-LaTeX Warning: Command \textdegree invalid in math mode on input line 655.
+LaTeX Warning: Command \textdegree invalid in math mode on input line 642.
 
 Missing character: There is no � in font cmr8!
 
-LaTeX Warning: Command \textdegree invalid in math mode on input line 658.
+LaTeX Warning: Command \textdegree invalid in math mode on input line 656.
 
 
-LaTeX Warning: Command \textdegree invalid in math mode on input line 658.
+LaTeX Warning: Command \textdegree invalid in math mode on input line 656.
+
+Missing character: There is no � in font cmr8!
+
+LaTeX Warning: Command \textdegree invalid in math mode on input line 659.
 
 
-LaTeX Warning: Command \textdegree invalid in math mode on input line 658.
+LaTeX Warning: Command \textdegree invalid in math mode on input line 659.
 
 
-LaTeX Warning: Command \textdegree invalid in math mode on input line 658.
+LaTeX Warning: Command \textdegree invalid in math mode on input line 659.
+
+
+LaTeX Warning: Command \textdegree invalid in math mode on input line 659.
 
 Missing character: There is no � in font cmr8!
 Missing character: There is no � in font cmr8!
 
-LaTeX Warning: Command \textdegree invalid in math mode on input line 684.
+LaTeX Warning: Command \textdegree invalid in math mode on input line 685.
 
 
-LaTeX Warning: Command \textdegree invalid in math mode on input line 684.
+LaTeX Warning: Command \textdegree invalid in math mode on input line 685.
 
 Missing character: There is no � in font cmr8!
 
-LaTeX Warning: Command \textdegree invalid in math mode on input line 758.
+LaTeX Warning: Command \textdegree invalid in math mode on input line 759.
 
 
-LaTeX Warning: Command \textdegree invalid in math mode on input line 758.
+LaTeX Warning: Command \textdegree invalid in math mode on input line 759.
 
 Missing character: There is no � in font cmr8!
 [7]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 769.
+(hyperref)                removing `\@ifnextchar' on input line 770.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 769.
+(hyperref)                removing `\@ifnextchar' on input line 770.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 792.
+(hyperref)                removing `\@ifnextchar' on input line 793.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 792.
+(hyperref)                removing `\@ifnextchar' on input line 793.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
@@ -1762,33 +1762,83 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 [8]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 900.
+(hyperref)                removing `\@ifnextchar' on input line 901.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 900.
+(hyperref)                removing `\@ifnextchar' on input line 901.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 907.
+(hyperref)                removing `\@ifnextchar' on input line 908.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 907.
+(hyperref)                removing `\@ifnextchar' on input line 908.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 921.
+(hyperref)                removing `\@ifnextchar' on input line 922.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 921.
+(hyperref)                removing `\@ifnextchar' on input line 922.
 
-[9] (analyse_kerma.aux)
+[9]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@ifnextchar' on input line 969.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@ifnextchar' on input line 969.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@ifnextchar' on input line 977.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@ifnextchar' on input line 977.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+LaTeX Warning: Command \textdegree invalid in math mode on input line 1237.
+
+
+LaTeX Warning: Command \textdegree invalid in math mode on input line 1237.
+
+Missing character: There is no � in font cmr10!
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[10] [11]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@ifnextchar' on input line 1276.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@ifnextchar' on input line 1276.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@ifnextchar' on input line 1283.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@ifnextchar' on input line 1283.
+
+[12] (analyse_kerma.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-11-06>
  ***********
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
 
 Package rerunfilecheck Warning: File `analyse_kerma.out' has changed.
@@ -1796,57 +1846,57 @@ Package rerunfilecheck Warning: File `analyse_kerma.out' has changed.
 (rerunfilecheck)                or use package `bookmark'.
 
 Package rerunfilecheck Info: Checksums for `analyse_kerma.out':
-(rerunfilecheck)             Before: E20DE247650840E6922691D4D594F192;6625
-(rerunfilecheck)             After:  F4CA6FC5AB36C60ABE43ADB7478EA4FA;6509.
+(rerunfilecheck)             Before: FB53380F8903B7B58AE8A6BEF2ACE0F3;8478
+(rerunfilecheck)             After:  15316C38F4A552AD0957D58B749D52A4;9303.
  ) 
 Here is how much of TeX's memory you used:
- 50206 strings out of 467871
- 1229219 string characters out of 5413016
- 1751739 words of memory out of 5000000
- 78255 multiletter control sequences out of 15000+600000
+ 50266 strings out of 467871
+ 1230188 string characters out of 5413016
+ 1763994 words of memory out of 5000000
+ 78296 multiletter control sequences out of 15000+600000
  646756 words of font info for 107 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  98i,19n,108p,731b,2262s stack positions out of 10000i,1000n,20000p,200000b,200000s
-
-pdfTeX warning (dest): name{subsubsection.5.2.1} has been referenced but does n
-ot exist, replaced by a fixed one
-
- <C:\Users\Gérard Montarou\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
-i600\tcti0800.pk> <C:\Users\Gérard Montarou\AppData\Local\MiKTeX\fonts/pk/ljfo
-ur/jknappen/ec/dpi600\tcrm0800.pk><C:/Users/Gérard Montarou/AppData/Local/Prog
-rams/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmbsy6.pfb><C:/Users/Gérard Mo
-ntarou/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.pfb>
+ <C:\Users\Gérard Montarou\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/
+dpi600\tcti0800.pk> <C:\Users\Gérard Montarou\AppData\Local\MiKTeX\fonts/pk/lj
+four/jknappen/ec/dpi600\tcrm0800.pk><C:/Users/Gérard Montarou/AppData/Local/Pr
+ograms/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmbsy6.pfb><C:/Users/Gérard 
+Montarou/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.pf
+b><C:/Users/Gérard Montarou/AppData/Local/Programs/MiKTeX/fonts/type1/public/a
+msfonts/cm/cmbx12.pfb><C:/Users/Gérard Montarou/AppData/Local/Programs/MiKTeX/
+fonts/type1/public/amsfonts/cm/cmbx5.pfb><C:/Users/Gérard Montarou/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx6.pfb><C:/Users/Gérard M
+ontarou/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx8.pfb>
 <C:/Users/Gérard Montarou/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
-fonts/cm/cmbx12.pfb><C:/Users/Gérard Montarou/AppData/Local/Programs/MiKTeX/fo
-nts/type1/public/amsfonts/cm/cmbx6.pfb><C:/Users/Gérard Montarou/AppData/Local
-/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx8.pfb><C:/Users/Gérard Mon
-tarou/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx9.pfb><C
-:/Users/Gérard Montarou/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfo
-nts/cm/cmbxti10.pfb><C:/Users/Gérard Montarou/AppData/Local/Programs/MiKTeX/fo
-nts/type1/public/amsfonts/cmextra/cmex8.pfb><C:/Users/Gérard Montarou/AppData/
-Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/Géra
-rd Montarou/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.
+fonts/cm/cmbx9.pfb><C:/Users/Gérard Montarou/AppData/Local/Programs/MiKTeX/fon
+ts/type1/public/amsfonts/cm/cmbxti10.pfb><C:/Users/Gérard Montarou/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmex8.pfb><C:/Users/Gér
+ard Montarou/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi1
+0.pfb><C:/Users/Gérard Montarou/AppData/Local/Programs/MiKTeX/fonts/type1/publ
+ic/amsfonts/cm/cmmi5.pfb><C:/Users/Gérard Montarou/AppData/Local/Programs/MiKT
+eX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/Gérard Montarou/AppData/
+Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/Gérar
+d Montarou/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmib10
+.pfb><C:/Users/Gérard Montarou/AppData/Local/Programs/MiKTeX/fonts/type1/publi
+c/amsfonts/cmextra/cmmib6.pfb><C:/Users/Gérard Montarou/AppData/Local/Programs
+/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmmib8.pfb><C:/Users/Gérard Montar
+ou/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/U
+sers/Gérard Montarou/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts
+/cm/cmr12.pfb><C:/Users/Gérard Montarou/AppData/Local/Programs/MiKTeX/fonts/ty
+pe1/public/amsfonts/cm/cmr5.pfb><C:/Users/Gérard Montarou/AppData/Local/Progra
+ms/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/Gérard Montarou/Ap
+pData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/G
+érard Montarou/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cm
+r8.pfb><C:/Users/Gérard Montarou/AppData/Local/Programs/MiKTeX/fonts/type1/pub
+lic/amsfonts/cm/cmr9.pfb><C:/Users/Gérard Montarou/AppData/Local/Programs/MiKT
+eX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Gérard Montarou/AppData
+/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/Géra
+rd Montarou/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.
 pfb><C:/Users/Gérard Montarou/AppData/Local/Programs/MiKTeX/fonts/type1/public
-/amsfonts/cm/cmmi8.pfb><C:/Users/Gérard Montarou/AppData/Local/Programs/MiKTeX
-/fonts/type1/public/amsfonts/cm/cmmib10.pfb><C:/Users/Gérard Montarou/AppData/
-Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmmib6.pfb><C:/Users/
-Gérard Montarou/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cmex
-tra/cmmib8.pfb><C:/Users/Gérard Montarou/AppData/Local/Programs/MiKTeX/fonts/t
-ype1/public/amsfonts/cm/cmr10.pfb><C:/Users/Gérard Montarou/AppData/Local/Prog
-rams/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/Gérard Montarou
-/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/User
-s/Gérard Montarou/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
-/cmr7.pfb><C:/Users/Gérard Montarou/AppData/Local/Programs/MiKTeX/fonts/type1/
-public/amsfonts/cm/cmr8.pfb><C:/Users/Gérard Montarou/AppData/Local/Programs/M
-iKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/Gérard Montarou/AppDat
-a/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Gé
-rard Montarou/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy
-6.pfb><C:/Users/Gérard Montarou/AppData/Local/Programs/MiKTeX/fonts/type1/publ
-ic/amsfonts/cm/cmsy8.pfb><C:/Users/Gérard Montarou/AppData/Local/Programs/MiKT
-eX/fonts/type1/public/amsfonts/cm/cmti8.pfb><C:/Users/Gérard Montarou/AppData/
-Local/Programs/MiKTeX/fonts/type1/urw/zapfding/uzdr.pfb>
-Output written on analyse_kerma.pdf (9 pages, 391685 bytes).
+/amsfonts/cm/cmti8.pfb><C:/Users/Gérard Montarou/AppData/Local/Programs/MiKTeX
+/fonts/type1/urw/zapfding/uzdr.pfb>
+Output written on analyse_kerma.pdf (12 pages, 443287 bytes).
 PDF statistics:
- 371 PDF objects out of 1000 (max. 8388607)
- 51 named destinations out of 1000 (max. 500000)
- 353 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 442 PDF objects out of 1000 (max. 8388607)
+ 70 named destinations out of 1000 (max. 500000)
+ 401 words of extra memory for PDF output out of 10000 (max. 10000000)

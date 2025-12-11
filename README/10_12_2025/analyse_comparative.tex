@@ -1,0 +1,538 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{multirow}
+\usepackage{colortbl}
+
+\usetikzlibrary{patterns, arrows.meta, calc, positioning, shapes.geometric, decorations.pathmorphing}
+
+\geometry{margin=2.5cm}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Simulation Geant4 -- Eu-152}
+\lhead{Analyse comparative}
+\cfoot{\thepage}
+
+% Couleurs
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{warningorange}{RGB}{255,193,7}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{infoblue}{RGB}{23,162,184}
+\definecolor{config0}{RGB}{46,204,113}
+\definecolor{config1}{RGB}{52,152,219}
+\definecolor{config2}{RGB}{231,76,60}
+
+\sisetup{locale = FR, per-mode = symbol, separate-uncertainty = true}
+
+\title{%
+    \vspace{-1cm}
+    \textbf{Analyse Comparative des Résultats de Simulation} \\[0.5em]
+    \large Atténuation du Débit de Kerma par différentes plaques \\[0.3em]
+    \normalsize Source $^{152}$Eu -- 250 millions d'événements
+}
+\author{Simulation Geant4 11.03-patch-01 [MT]}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Ce rapport présente l'analyse comparative de trois configurations de simulation Monte Carlo Geant4 pour déterminer l'atténuation du débit de Kerma dans l'air par différents matériaux. Les configurations étudiées sont : sans plaque (référence), avec une plaque de PETG de \SI{5}{mm}, et avec une plaque composite W/PETG (75\%/25\%) de \SI{2}{cm}. Les résultats permettent de quantifier l'effet d'écran de chaque matériau sur le rayonnement gamma de l'Europium-152.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%==============================================================================
+\section{Paramètres de la simulation}
+%==============================================================================
+
+\subsection{Configuration générale}
+
+\begin{tcolorbox}[colback=blue!5,colframe=blue!50!black,title=Environnement de simulation]
+\begin{tabular}{ll}
+\textbf{Code} & Geant4 version 11.03-patch-01 [MT] \\
+\textbf{Liste de physique} & FTFP\_BERT \\
+\textbf{Physique EM} & Livermore (optimisée basse énergie) \\
+\textbf{Nombre d'événements} & 250\,000\,000 (250 millions) \\
+\textbf{Source} & $^{152}$Eu (12 raies gamma) \\
+\textbf{Position détecteur} & $z = \SI{21.5}{cm}$ \\
+\end{tabular}
+\end{tcolorbox}
+
+\subsection{Détecteur Kerma}
+
+\begin{table}[h]
+\centering
+\caption{Caractéristiques du détecteur Kerma}
+\begin{tabular}{ll}
+\toprule
+\textbf{Paramètre} & \textbf{Valeur} \\
+\midrule
+Géométrie & Sphère \\
+Matériau & Air \\
+Position & $z = \SI{21.5}{cm}$ \\
+Rayon & $r = \SI{0.5}{cm}$ \\
+Volume & $V = \SI{0.524}{cm^3}$ \\
+Masse & $m = \SI{0.631}{mg}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Source Europium-152}
+
+\begin{table}[h]
+\centering
+\caption{Spectre gamma de l'$^{152}$Eu (12 raies principales)}
+\begin{tabular}{ccc}
+\toprule
+\textbf{Énergie (keV)} & \textbf{Intensité (\%)} & \textbf{Probabilité} \\
+\midrule
+40.12 & 37.7 & 0.377 \\
+39.52 & 20.8 & 0.208 \\
+121.78 & 28.5 & 0.285 \\
+244.70 & 7.6 & 0.076 \\
+344.28 & 26.5 & 0.265 \\
+411.12 & 2.2 & 0.022 \\
+443.96 & 2.8 & 0.028 \\
+778.90 & 12.9 & 0.129 \\
+867.38 & 4.2 & 0.042 \\
+964.08 & 14.6 & 0.146 \\
+1112.07 & 13.6 & 0.136 \\
+1408.01 & 21.0 & 0.210 \\
+\midrule
+\textbf{Total} & \textbf{192.4} & $\langle N_\gamma \rangle = 1.924$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{Configurations étudiées}
+%==============================================================================
+
+\subsection{Description des trois configurations}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.8, >=Stealth]
+
+% Configuration 0 : Sans plaque
+\begin{scope}[xshift=0cm]
+    \node[above, font=\bfseries] at (0,4) {Config. 0};
+    \node[above, font=\small] at (0,3.5) {Sans plaque};
+    
+    % Source
+    \fill[yellow!80!orange] (0,0) circle (0.2);
+    \node[below] at (0,-0.3) {\tiny Source};
+    
+    % Rayons gamma
+    \foreach \a in {-30,-15,0,15,30} {
+        \draw[->, orange, thick] (0,0.2) -- ({\a/30},3);
+    }
+    
+    % Détecteur
+    \fill[cyan!50] (0,3) circle (0.3);
+    \node[right] at (0.4,3) {\tiny Détecteur};
+    
+    % Résultat
+    \node[below, font=\bfseries, config0] at (0,-1) {\SI{146}{nGy/h}};
+\end{scope}
+
+% Configuration 1 : PETG 5mm
+\begin{scope}[xshift=5cm]
+    \node[above, font=\bfseries] at (0,4) {Config. 1};
+    \node[above, font=\small] at (0,3.5) {PETG 5 mm};
+    
+    % Source
+    \fill[yellow!80!orange] (0,0) circle (0.2);
+    \node[below] at (0,-0.3) {\tiny Source};
+    
+    % Plaque PETG
+    \fill[blue!30] (-0.8,1.2) rectangle (0.8,1.4);
+    \draw[thick] (-0.8,1.2) rectangle (0.8,1.4);
+    \node[right, font=\tiny] at (0.9,1.3) {PETG};
+    
+    % Rayons gamma (certains absorbés)
+    \draw[->, orange, thick] (0,0.2) -- (-0.3,1.2);
+    \draw[->, orange, thick, opacity=0.5] (-0.25,1.4) -- (-0.5,3);
+    \draw[->, orange, thick] (0,0.2) -- (0,1.2);
+    \draw[->, orange, thick, opacity=0.7] (0,1.4) -- (0,3);
+    \draw[->, orange, thick] (0,0.2) -- (0.3,1.2);
+    \draw[->, orange, thick, opacity=0.5] (0.25,1.4) -- (0.4,3);
+    
+    % Détecteur
+    \fill[cyan!50] (0,3) circle (0.3);
+    
+    % Résultat
+    \node[below, font=\bfseries, config1] at (0,-1) {\SI{130}{nGy/h}};
+\end{scope}
+
+% Configuration 2 : W/PETG 2cm
+\begin{scope}[xshift=10cm]
+    \node[above, font=\bfseries] at (0,4) {Config. 2};
+    \node[above, font=\small] at (0,3.5) {W/PETG 2 cm};
+    
+    % Source
+    \fill[yellow!80!orange] (0,0) circle (0.2);
+    \node[below] at (0,-0.3) {\tiny Source};
+    
+    % Plaque W/PETG (plus épaisse et plus foncée)
+    \fill[gray!70] (-0.8,1.0) rectangle (0.8,1.6);
+    \draw[thick] (-0.8,1.0) rectangle (0.8,1.6);
+    \node[right, font=\tiny] at (0.9,1.3) {W/PETG};
+    
+    % Rayons gamma (beaucoup absorbés)
+    \draw[->, orange, thick] (0,0.2) -- (-0.2,1.0);
+    \draw[->, dangerred, thick, dashed] (-0.15,1.0) -- (-0.15,1.3);
+    \draw[->, orange, thick] (0,0.2) -- (0,1.0);
+    \draw[->, orange, thick, opacity=0.3] (0,1.6) -- (0,3);
+    \draw[->, orange, thick] (0,0.2) -- (0.2,1.0);
+    \draw[->, dangerred, thick, dashed] (0.15,1.0) -- (0.15,1.4);
+    
+    % Détecteur
+    \fill[cyan!50] (0,3) circle (0.3);
+    
+    % Résultat
+    \node[below, font=\bfseries, config2] at (0,-1) {\SI{81.9}{nGy/h}};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Schéma des trois configurations étudiées avec les débits de Kerma mesurés.}
+\label{fig:configs}
+\end{figure}
+
+\subsection{Propriétés des matériaux}
+
+\begin{table}[h]
+\centering
+\caption{Propriétés des matériaux utilisés}
+\label{tab:materiaux}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Configuration} & \textbf{Matériau} & \textbf{Épaisseur} & \textbf{Densité} & \textbf{Épaisseur massique} \\
+ & & (cm) & (g/cm$^3$) & (g/cm$^2$) \\
+\midrule
+0 -- Référence & Aucun & 0 & -- & 0 \\
+1 -- PETG & PETG & 0.5 & 1.27 & 0.635 \\
+2 -- W/PETG & 75\%W/25\%PETG & 2.0 & 4.24 & 8.48 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{Résultats}
+%==============================================================================
+
+\subsection{Débits de Kerma mesurés}
+
+\begin{tcolorbox}[colback=green!5,colframe=successgreen,title=Résultats des simulations (Méthode Fluence $\times$ $\mu_{en}/\rho$)]
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Configuration} & \textbf{Débit de Kerma} & \textbf{Incertitude} & \textbf{Transmission} \\
+ & (nGy/h) & (nGy/h) & (\%) \\
+\midrule
+\rowcolor{config0!20} 0 -- Sans plaque & \textbf{146} & $\pm 0.5$ & 100\% \\
+\rowcolor{config1!20} 1 -- PETG 5 mm & \textbf{130} & $\pm 0.4$ & 89.0\% \\
+\rowcolor{config2!20} 2 -- W/PETG 2 cm & \textbf{81.9} & $\pm 0.26$ & 56.1\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{tcolorbox}
+
+\subsection{Facteurs d'atténuation}
+
+Le facteur d'atténuation est défini comme :
+\begin{equation}
+F_{\text{att}} = \frac{\dot{K}_{\text{avec plaque}}}{\dot{K}_{\text{sans plaque}}} = \frac{\dot{K}}{\dot{K}_0}
+\end{equation}
+
+\begin{table}[h]
+\centering
+\caption{Facteurs d'atténuation et réduction du débit de Kerma}
+\label{tab:attenuation}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Configuration} & \textbf{$F_{\text{att}}$} & \textbf{Réduction} & \textbf{$\Delta\dot{K}$} \\
+ & & (\%) & (nGy/h) \\
+\midrule
+0 -- Sans plaque & 1.000 & 0\% & 0 \\
+1 -- PETG 5 mm & 0.890 & 11.0\% & $-16$ \\
+2 -- W/PETG 2 cm & 0.561 & 43.9\% & $-64.1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Représentation graphique}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=14cm,
+    height=8cm,
+    ylabel={Débit de Kerma (nGy/h)},
+    symbolic x coords={Sans plaque, PETG 5 mm, W/PETG 2 cm},
+    xtick=data,
+    nodes near coords,
+    nodes near coords align={vertical},
+    ymin=0,
+    ymax=180,
+    bar width=2cm,
+    enlarge x limits=0.25,
+    legend style={at={(0.98,0.98)}, anchor=north east},
+    every node near coord/.append style={font=\bfseries},
+]
+\addplot[fill=config0!70, draw=config0!90!black] coordinates {(Sans plaque, 146)};
+\addplot[fill=config1!70, draw=config1!90!black] coordinates {(PETG 5 mm, 130)};
+\addplot[fill=config2!70, draw=config2!90!black] coordinates {(W/PETG 2 cm, 81.9)};
+
+% Ligne de référence théorique
+\draw[dashed, thick, black] (axis cs:Sans plaque,146) -- (axis cs:W/PETG 2 cm,146);
+\node[right] at (axis cs:W/PETG 2 cm,146) {\small Référence};
+
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des débits de Kerma pour les trois configurations.}
+\label{fig:barplot}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=14cm,
+    height=8cm,
+    xlabel={Épaisseur massique (g/cm$^2$)},
+    ylabel={Débit de Kerma (nGy/h)},
+    xmin=-0.5,
+    xmax=10,
+    ymin=0,
+    ymax=180,
+    grid=major,
+    legend pos=north east,
+]
+
+% Points de mesure
+\addplot[only marks, mark=*, mark size=4pt, config0] coordinates {(0, 146)};
+\addplot[only marks, mark=*, mark size=4pt, config1] coordinates {(0.635, 130)};
+\addplot[only marks, mark=*, mark size=4pt, config2] coordinates {(8.48, 81.9)};
+
+% Labels
+\node[above right, config0] at (axis cs:0,146) {Sans plaque};
+\node[above right, config1] at (axis cs:0.635,130) {PETG 5 mm};
+\node[below right, config2] at (axis cs:8.48,81.9) {W/PETG 2 cm};
+
+% Courbe d'atténuation exponentielle approximative
+\addplot[domain=0:10, samples=100, dashed, thick, gray] {146*exp(-0.07*x)};
+\node[gray, right] at (axis cs:6,100) {\small $\dot{K} = 146 \cdot e^{-\mu x}$};
+
+\end{axis}
+\end{tikzpicture}
+\caption{Débit de Kerma en fonction de l'épaisseur massique traversée. La courbe en pointillés représente une atténuation exponentielle approximative.}
+\label{fig:attenuation_curve}
+\end{figure}
+
+%==============================================================================
+\section{Analyse de l'atténuation}
+%==============================================================================
+
+\subsection{Coefficient d'atténuation effectif}
+
+Pour une atténuation exponentielle :
+\begin{equation}
+\dot{K} = \dot{K}_0 \cdot e^{-\mu_{\text{eff}} \cdot x}
+\end{equation}
+
+où $x$ est l'épaisseur massique en g/cm$^2$.
+
+\subsubsection{Calcul pour la plaque PETG}
+
+\begin{align}
+\mu_{\text{eff}} &= -\frac{1}{x} \ln\left(\frac{\dot{K}}{\dot{K}_0}\right) \\
+&= -\frac{1}{0.635} \ln\left(\frac{130}{146}\right) \\
+&= -\frac{1}{0.635} \ln(0.890) \\
+&= \SI{0.184}{cm^2/g}
+\end{align}
+
+\subsubsection{Calcul pour la plaque W/PETG}
+
+\begin{align}
+\mu_{\text{eff}} &= -\frac{1}{8.48} \ln\left(\frac{81.9}{146}\right) \\
+&= -\frac{1}{8.48} \ln(0.561) \\
+&= \SI{0.068}{cm^2/g}
+\end{align}
+
+\begin{tcolorbox}[colback=orange!5,colframe=warningorange,title=Observation importante]
+Le coefficient d'atténuation effectif est plus faible pour la plaque W/PETG (\SI{0.068}{cm^2/g}) que pour le PETG pur (\SI{0.184}{cm^2/g}). 
+
+Ceci peut sembler contre-intuitif mais s'explique par le \textbf{durcissement du faisceau} : les photons de basse énergie sont préférentiellement absorbés dans les premiers millimètres, laissant un spectre enrichi en photons de haute énergie qui traversent plus facilement le reste du matériau.
+\end{tcolorbox}
+
+\subsection{Analyse par énergie}
+
+Le spectre de l'$^{152}$Eu contient des raies de basse énergie (39-40 keV) et de haute énergie (jusqu'à 1408 keV). L'atténuation dépend fortement de l'énergie :
+
+\begin{table}[h]
+\centering
+\caption{Atténuation estimée par gamme d'énergie}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Gamme d'énergie} & \textbf{Raies principales} & \textbf{PETG 5 mm} & \textbf{W/PETG 2 cm} \\
+\midrule
+Basse (< 100 keV) & 39.5, 40.1 keV & Forte absorption & Absorption totale \\
+Moyenne (100-500 keV) & 122, 245, 344 keV & Absorption modérée & Forte absorption \\
+Haute (> 500 keV) & 779, 964, 1112, 1408 keV & Faible absorption & Absorption modérée \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{Statistiques de la simulation principale}
+%==============================================================================
+
+\subsection{Configuration W/PETG 2 cm (détaillée)}
+
+\begin{table}[h]
+\centering
+\caption{Statistiques détaillées pour la configuration W/PETG 2 cm}
+\begin{tabular}{lr}
+\toprule
+\textbf{Paramètre} & \textbf{Valeur} \\
+\midrule
+Événements traités & 250\,000\,000 \\
+Photons gamma générés & 480\,980\,956 \\
+Moyenne $\gamma$/événement & 1.924 \\
+Événements sans gamma & 27\,700\,943 (11.08\%) \\
+\midrule
+Gammas transmis & 88\,325\,755 (18.4\%) \\
+Gammas absorbés & 363\,094\,549 (75.5\%) \\
+Autres (diffusés) & 29\,560\,652 (6.1\%) \\
+\midrule
+Gammas atteignant détecteur & 100\,946 \\
+Débit de Kerma & \SI{81.91}{nGy/h} \\
+Incertitude & $\pm$\SI{0.26}{nGy/h} (0.31\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparaison des méthodes de calcul}
+
+Pour la configuration W/PETG 2 cm :
+
+\begin{table}[h]
+\centering
+\caption{Comparaison des trois méthodes de calcul du Kerma}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Méthode} & \textbf{Débit de Kerma} & \textbf{Incertitude} & \textbf{Statut} \\
+ & (nGy/h) & (\%) & \\
+\midrule
+\rowcolor{dangerred!20} 1 -- Dépôt direct & 0 & -- & Échec$^{(*)}$ \\
+\rowcolor{successgreen!20} 1bis -- Forçage & 81.91 & 0.31 & \checkmark \\
+\rowcolor{successgreen!20} 2 -- Fluence$\times\mu_{en}/\rho$ & 81.91 & 0.31 & \checkmark \\
+\bottomrule
+\end{tabular}
+
+\footnotesize{$^{(*)}$ Aucune interaction dans le petit volume d'air, même avec 250M d'événements.}
+\end{table}
+
+%==============================================================================
+\section{Synthèse et conclusions}
+%==============================================================================
+
+\subsection{Tableau récapitulatif}
+
+\begin{tcolorbox}[colback=blue!5,colframe=blue!50!black,title=Synthèse des résultats]
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Configuration} & \textbf{$\dot{K}$} & \textbf{Transmission} & \textbf{Réduction} & \textbf{$\mu_{\text{eff}}$} \\
+ & (nGy/h) & (\%) & (\%) & (cm$^2$/g) \\
+\midrule
+Sans plaque & 146 & 100 & 0 & -- \\
+PETG 5 mm & 130 & 89.0 & 11.0 & 0.184 \\
+W/PETG 2 cm & 81.9 & 56.1 & 43.9 & 0.068 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{tcolorbox}
+
+\subsection{Conclusions}
+
+\begin{enumerate}
+    \item \textbf{Validation de la simulation} : La valeur de \SI{146}{nGy/h} sans plaque correspond exactement à la valeur théorique attendue, validant la méthode de calcul et les paramètres de la source.
+    
+    \item \textbf{Effet du PETG} : Une plaque de PETG de \SI{5}{mm} ($\rho = \SI{1.27}{g/cm^3}$) réduit le débit de Kerma de 11\%, principalement par absorption des photons de basse énergie (< 100 keV).
+    
+    \item \textbf{Effet du W/PETG} : La plaque composite W/PETG de \SI{2}{cm} ($\rho = \SI{4.24}{g/cm^3}$) réduit le débit de Kerma de 44\%, offrant une protection significative contre le rayonnement gamma.
+    
+    \item \textbf{Efficacité d'écran} : Le tungstène (Z=74) est beaucoup plus efficace que le PETG pour atténuer les photons gamma grâce à son numéro atomique élevé et sa densité importante.
+    
+    \item \textbf{Durcissement du faisceau} : Le coefficient d'atténuation effectif diminue avec l'épaisseur traversée, indiquant un durcissement du spectre.
+\end{enumerate}
+
+\subsection{Représentation schématique finale}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.0]
+
+% Échelle de transmission
+\draw[thick] (0,0) -- (12,0);
+\foreach \x/\lab in {0/0, 3/25, 6/50, 9/75, 12/100} {
+    \draw (\x,0.1) -- (\x,-0.1);
+    \node[below] at (\x,-0.2) {\lab\%};
+}
+\node[below] at (6,-0.8) {Transmission du débit de Kerma};
+
+% Marqueurs des configurations
+\fill[config2] (6.73,0) circle (0.2);  % 56.1%
+\node[above, config2] at (6.73,0.3) {W/PETG 2 cm};
+\node[below, config2, font=\small] at (6.73,-1.3) {\SI{81.9}{nGy/h}};
+
+\fill[config1] (10.68,0) circle (0.2);  % 89%
+\node[above, config1] at (10.68,0.3) {PETG 5 mm};
+\node[below, config1, font=\small] at (10.68,-1.3) {\SI{130}{nGy/h}};
+
+\fill[config0] (12,0) circle (0.2);  % 100%
+\node[above, config0] at (12,0.3) {Sans plaque};
+\node[below, config0, font=\small] at (12,-1.3) {\SI{146}{nGy/h}};
+
+% Flèches d'atténuation
+\draw[->, thick, gray] (11.5,0.8) -- (10.9,0.4);
+\node[above, gray, font=\tiny] at (11.2,0.9) {-11\%};
+
+\draw[->, thick, gray] (9.5,0.8) -- (7.2,0.4);
+\node[above, gray, font=\tiny] at (8.3,0.9) {-44\%};
+
+\end{tikzpicture}
+\caption{Échelle de transmission du débit de Kerma pour les trois configurations.}
+\label{fig:echelle}
+\end{figure}
+
+\subsection{Applications pratiques}
+
+Ces résultats peuvent être utilisés pour :
+\begin{itemize}
+    \item Dimensionner des écrans de protection contre les sources de $^{152}$Eu
+    \item Valider des calculs de radioprotection
+    \item Optimiser le compromis masse/efficacité des blindages
+    \item Prédire l'atténuation pour d'autres épaisseurs par interpolation
+\end{itemize}
+
+\end{document}

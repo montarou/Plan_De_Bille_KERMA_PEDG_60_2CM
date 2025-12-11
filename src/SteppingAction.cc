@@ -90,7 +90,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
     // CALCUL DE LA LONGUEUR DE CORDE DANS LA SPHÈRE
     // ───────────────────────────────────────────────────────
     // Centre et rayon du détecteur Kerma
-    G4ThreeVector center(0., 0., 20.*cm);
+    // MODIFIÉ : z = 21.5 cm (était 20 cm) pour plaque épaisseur 2 cm
+    G4ThreeVector center(0., 0., 21.5*cm);
     G4double radius = 0.5*cm;
 
     // Équation paramétrique de la droite : P(t) = position + t*direction

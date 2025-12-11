@@ -6,7 +6,7 @@
 \contentsline {section}{\numberline {3}\Large \color {blue} \textbf {Définition des variables dosimétriques}\color {black}}{5}{section.3}%
 \contentsline {subsection}{\numberline {3.1}\color {blue}\textbf {Constante de débit de Kerma}\color {black}}{5}{subsection.3.1}%
 \contentsline {subsection}{\numberline {3.2}\color {blue}\textbf {Constante de d\'ebit de kerma dans l'air d'une source de $^{152}$Eu}\color {black}}{5}{subsection.3.2}%
-\contentsline {section}{\numberline {4}\Large \color {blue} \textbf {Simulation du débit de Kerma avec une tranche de PEDG et avec un cone d'émission de 60 degrés}\color {black}}{6}{section.4}%
+\contentsline {section}{\numberline {4}\Large \color {blue} \textbf {Simulation du débit de Kerma avec une tranche de PEDG de 5mm et avec un cone d'émission de 60 degrés}\color {black}}{6}{section.4}%
 \contentsline {subsection}{\numberline {4.1}\color {blue}\textbf {Géométrie de la simulation}\color {black}}{6}{subsection.4.1}%
 \contentsline {subsubsection}{\numberline {4.1.1}Vue en coupe (Plan XZ)}{6}{subsubsection.4.1.1}%
 \contentsline {subsubsection}{\numberline {4.1.2}Cône d'émission}{6}{subsubsection.4.1.2}%
@@ -20,3 +20,12 @@
 \contentsline {section}{\numberline {5}\Large \color {blue} \textbf {Calcul du débit de kerma avec une tranche de PEDG de 5 mm et un cone d'émission de 60 degrés}\color {black}}{9}{section.5}%
 \contentsline {subsection}{\numberline {5.1}\color {blue}\textbf {Méthodes de calcul}\color {black}}{9}{subsection.5.1}%
 \contentsline {subsection}{\numberline {5.2}\color {blue}\textbf {Efficacité de la plaque W/PETG}\color {black}}{9}{subsection.5.2}%
+\contentsline {section}{\numberline {6}\Large \color {blue} \textbf {Simulation du débit de Kerma avec une tranche de PEDG de 2cm et avec un cone d'émission de 60 degrés}\color {black}}{10}{section.6}%
+\contentsline {subsection}{\numberline {6.1}\color {blue}\textbf {Géométrie de la simulation}\color {black}}{10}{subsection.6.1}%
+\contentsline {subsubsection}{\numberline {6.1.1}Vue en coupe (Plan XZ)}{10}{subsubsection.6.1.1}%
+\contentsline {subsubsection}{\numberline {6.1.2}Tableau récapitulatif des volumes}{10}{subsubsection.6.1.2}%
+\contentsline {subsubsection}{\numberline {6.1.3}Schéma comparatif}{10}{subsubsection.6.1.3}%
+\contentsline {subsubsection}{\numberline {6.1.4}Couverture de la plaque}{10}{subsubsection.6.1.4}%
+\contentsline {subsubsection}{\numberline {6.1.5}Couverture du détecteur Kerma}{11}{subsubsection.6.1.5}%
+\contentsline {section}{\numberline {7}\Large \color {blue} \textbf {Calcul du débit de kerma avec une tranche de PEDG de 2 cm et un cone d'émission de 60 degrés}\color {black}}{12}{section.7}%
+\contentsline {subsection}{\numberline {7.1}\color {blue}\textbf {Méthodes de calcul}\color {black}}{12}{subsection.7.1}%
